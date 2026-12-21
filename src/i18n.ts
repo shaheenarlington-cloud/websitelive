@@ -358,6 +358,58 @@ const dictionary: Record<string, string> = {
   'Please pick ': 'অনুগ্রহ করে নির্বাচন করুন ',
   ' (Dhaka date) or later.': ' (ঢাকার তারিখ) অথবা পরের কোনো তারিখ।'
 
+
+  // Booking option values, validation and status messages
+  'Automate manual work': 'হাতে করা কাজ স্বয়ংক্রিয় করা',
+  'As soon as possible': 'যত দ্রুত সম্ভব',
+  'Within 1 month': '১ মাসের মধ্যে',
+  '1 – 3 months': '১–৩ মাস',
+  'Exploring options': 'বিকল্পগুলো বিবেচনা করছি',
+  'Not sure yet': 'এখনও নিশ্চিত নই',
+  'Under $1,000 / BDT 1.2L': '$১,০০০-এর কম / ১.২ লাখ টাকা',
+  '$1,000 – $3,000': '$১,০০০–$৩,০০০',
+  '$3,000 – $7,500': '$৩,০০০–$৭,৫০০',
+  '$7,500+': '$৭,৫০০-এর বেশি',
+  'Please pick': 'অনুগ্রহ করে নির্বাচন করুন',
+  '(Dhaka date) or later.': '(ঢাকার তারিখ) অথবা পরের কোনো তারিখ।',
+  'Unexpected error submitting your request. Please retry in a moment.': 'অনুরোধ জমা দিতে অপ্রত্যাশিত সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।',
+  'Submission Attempted': 'জমা দেওয়ার চেষ্টা করা হয়েছে',
+  'Saved locally': 'এই ব্রাউজারে সংরক্ষিত হয়েছে',
+  'Submission attempt recorded': 'জমা দেওয়ার প্রচেষ্টা রেকর্ড হয়েছে',
+  'The browser handed your inquiry to the Google endpoint, but cannot confirm that Google Sheets accepted it. Check the reference ID in the booking spreadsheet before treating it as received.': 'ব্রাউজার আপনার অনুরোধ Google endpoint-এ পাঠিয়েছে, তবে Google Sheets তা গ্রহণ করেছে কি না নিশ্চিত করা যাচ্ছে না। অনুরোধটি গৃহীত হয়েছে ধরে নেওয়ার আগে বুকিং স্প্রেডশিটে রেফারেন্স ID যাচাই করুন।',
+
+  // Product overview long descriptions
+  'Replace repetitive hand-offs across email, forms, spreadsheets, and internal messaging with dependable automated workflows. Every run is logged, retry-safe, and designed so your team handles exceptions instead of copying data.': 'ইমেইল, ফর্ম, স্প্রেডশিট ও অভ্যন্তরীণ বার্তার মধ্যে বারবার হাতে কাজ পাঠানোর বদলে নির্ভরযোগ্য স্বয়ংক্রিয় ওয়ার্কফ্লো তৈরি করুন। প্রতিটি কার্যক্রমের লগ থাকে, ব্যর্থ হলে পুনরায় চালানো যায় এবং আপনার টিমকে ডেটা কপি করার বদলে ব্যতিক্রমী বিষয় সামলাতে সাহায্য করে।',
+  'We eliminate bottlenecks between departments by syncing orders, statuses, tasks, and weekly summaries automatically. Owners get clarity without asking every manager for an update.': 'অর্ডার, স্ট্যাটাস, কাজ ও সাপ্তাহিক সারসংক্ষেপ স্বয়ংক্রিয়ভাবে সিঙ্ক করে বিভাগগুলোর মধ্যকার বাধা দূর করি। প্রতিটি ম্যানেজারের কাছে আলাদা করে আপডেট না চেয়েই মালিকরা পরিষ্কার চিত্র পান।',
+  'Stop re-typing paper forms and PDF attachments into accounting sheets or databases. Our pipelines read, normalize, cross-check totals, and flag uncertain fields for quick human review.': 'কাগজের ফর্ম ও PDF-এর তথ্য হিসাবের শিট বা ডেটাবেসে বারবার টাইপ করা বন্ধ করুন। আমাদের সিস্টেম তথ্য পড়ে, একরূপ করে, মোট হিসাব মিলিয়ে দেখে এবং অনিশ্চিত তথ্য দ্রুত মানবীয় যাচাইয়ের জন্য চিহ্নিত করে।',
+  'Scattered spreadsheets and mismatched exports slow down decisions. We build scheduled data pipelines that deduplicate records, enforce naming rules, and keep reports accurate around the clock.': 'বিচ্ছিন্ন স্প্রেডশিট ও অসামঞ্জস্যপূর্ণ এক্সপোর্ট সিদ্ধান্ত নিতে দেরি করায়। আমরা নির্ধারিত সময়ে চলা ডেটা পাইপলাইন তৈরি করি, যা ডুপ্লিকেট রেকর্ড বাদ দেয়, নামকরণের নিয়ম মানে এবং রিপোর্ট নির্ভুল রাখে।',
+  'LandFlow AI brings scattered plot maps, mutation records, deed histories, and installment schedules into one calm, searchable workspace. Built specifically for land developers and property advisories operating in Bangladesh.': 'LandFlow AI বিচ্ছিন্ন প্লট ম্যাপ, নামজারি রেকর্ড, দলিলের ইতিহাস ও কিস্তির সময়সূচিকে একটি অনুসন্ধানযোগ্য কর্মপরিসরে একত্র করে। বাংলাদেশের ভূমি উন্নয়নকারী ও সম্পত্তি পরামর্শক প্রতিষ্ঠানের জন্য বিশেষভাবে তৈরি।',
+  'Designed for tax consultants and VAT advisory practices managing dozens or hundreds of corporate clients. Track missing documents, filing stages, challan records, and monthly deadlines in one reliable system.': 'দশ বা শতাধিক করপোরেট ক্লায়েন্ট পরিচালনাকারী কর পরামর্শক ও VAT পরামর্শ প্রতিষ্ঠানের জন্য তৈরি। অনুপস্থিত নথি, ফাইলিংয়ের ধাপ, চালানের রেকর্ড ও মাসিক সময়সীমা একটি নির্ভরযোগ্য সিস্টেমে ট্র্যাক করুন।',
+  'When off-the-shelf tools feel cramped or disconnected, we craft tailored business management software shaped around how your company actually operates—clean screens, fast entry, and clear ownership.': 'প্রস্তুত সফটওয়্যার আপনার প্রতিষ্ঠানের কাজের সঙ্গে না মিললে, আপনার বাস্তব কার্যক্রম অনুযায়ী কাস্টম ব্যবসা ব্যবস্থাপনা সফটওয়্যার তৈরি করি—পরিষ্কার স্ক্রিন, দ্রুত তথ্য এন্ট্রি ও দায়িত্বের স্পষ্টতা।',
+  'Turn scattered inquiries into structured deals, then hand every won client a calm private portal where they can track progress, upload documents, approve milestones, and view invoices.': 'বিচ্ছিন্ন অনুসন্ধানকে সুসংগঠিত বিক্রয় চুক্তিতে রূপ দিন। এরপর প্রতিটি ক্লায়েন্টকে ব্যক্তিগত পোর্টাল দিন, যেখানে তারা অগ্রগতি দেখতে, নথি আপলোড করতে, কাজের ধাপ অনুমোদন করতে ও ইনভয়েস দেখতে পারবেন।',
+  'Keep shelves accurate across every branch and warehouse. Ring up sales quickly, scan or search SKUs, handle returns cleanly, and catch low-stock items before you run out.': 'প্রতিটি শাখা ও গুদামের স্টক নির্ভুল রাখুন। দ্রুত বিক্রয় সম্পন্ন করুন, SKU স্ক্যান বা খুঁজুন, রিটার্ন সামলান এবং পণ্য শেষ হওয়ার আগেই কম স্টকের সতর্কতা পান।',
+  'Simplify monthly payroll and people operations. Manage employee profiles, track shifts and leave balances, apply allowances or deductions accurately, and generate clean payslips every cycle.': 'মাসিক বেতন ও কর্মী ব্যবস্থাপনা সহজ করুন। কর্মীর প্রোফাইল, শিফট ও ছুটির হিসাব পরিচালনা করুন, ভাতা বা কর্তন নির্ভুলভাবে প্রয়োগ করুন এবং প্রতি চক্রে পে-স্লিপ তৈরি করুন।',
+  'Give administrators, teachers, and parents a structured platform for daily school operations. Reduce paper register work while making fee tracking, grade cards, and announcements effortless.': 'প্রশাসক, শিক্ষক ও অভিভাবকদের জন্য দৈনন্দিন স্কুল পরিচালনার সুসংগঠিত প্ল্যাটফর্ম দিন। কাগজের রেজিস্টারের কাজ কমিয়ে ফি ট্র্যাকিং, গ্রেড কার্ড ও নোটিশ সহজ করুন।',
+  'Keep reception calm and doctors focused on patients. Manage serials, follow-up visits, prescription templates, basic pharmacy or diagnostic billing, and clean patient visit histories.': 'রিসেপশনের কাজ সহজ রাখুন এবং চিকিৎসকদের রোগীর প্রতি মনোযোগী হতে দিন। সিরিয়াল, ফলো-আপ ভিজিট, প্রেসক্রিপশন টেমপ্লেট, ফার্মেসি বা ডায়াগনস্টিক বিলিং এবং রোগীর ভিজিট ইতিহাস পরিচালনা করুন।',
+  'Get paid faster with consistent invoicing and zero guesswork. Convert quotes into invoices, record bank or mobile payments, issue clean PDF receipts, and monitor receivables at a glance.': 'একই নিয়মে ইনভয়েস তৈরি ও হিসাবের স্বচ্ছতার মাধ্যমে দ্রুত পেমেন্ট পান। কোটেশনকে ইনভয়েসে রূপান্তর করুন, ব্যাংক বা মোবাইল পেমেন্ট রেকর্ড করুন, PDF রসিদ দিন এবং পাওনা এক নজরে দেখুন।',
+  'Built for businesses charging monthly or annual retainers, memberships, or software plans. Automate billing cycles, renewal reminders, pause/upgrade requests, and member access control.': 'মাসিক বা বার্ষিক ফি, সদস্যপদ বা সফটওয়্যার প্ল্যানের জন্য তৈরি। বিলিং চক্র, নবায়ন অনুস্মারক, বিরতি/আপগ্রেড অনুরোধ ও সদস্যদের অ্যাক্সেস নিয়ন্ত্রণ স্বয়ংক্রিয় করুন।',
+  'From internal operations tools to customer-facing software products, we architect, design, and ship custom web apps that scale smoothly across desktop and mobile browsers.': 'অভ্যন্তরীণ কার্যক্রমের টুল থেকে গ্রাহকমুখী সফটওয়্যার পণ্য পর্যন্ত—ডেস্কটপ ও মোবাইল ব্রাউজারে সহজে সম্প্রসারণযোগ্য কাস্টম ওয়েব অ্যাপ আমরা পরিকল্পনা, ডিজাইন ও তৈরি করি।',
+  'Your website should load fast, explain what you do plainly, and make booking or contacting you effortless. We build tailored multi-page sites with crisp motion, clear hierarchy, and clean structure.': 'আপনার ওয়েবসাইট দ্রুত লোড হবে, আপনার কাজ সহজ ভাষায় বোঝাবে এবং যোগাযোগ বা বুকিং সহজ করবে। আমরা পরিষ্কার বিন্যাস, সুস্পষ্ট তথ্যক্রম ও মসৃণ অ্যানিমেশনসহ বহু-পৃষ্ঠার ওয়েবসাইট তৈরি করি।',
+  'Sell physical or digital products with a storefront built for mobile shoppers. Manage catalog variants, coupons, delivery zones, cash-on-delivery or online payments, and order status updates.': 'মোবাইল ক্রেতাদের উপযোগী অনলাইন স্টোরে বাস্তব বা ডিজিটাল পণ্য বিক্রি করুন। পণ্যের ধরন, কুপন, ডেলিভারি এলাকা, ক্যাশ অন ডেলিভারি বা অনলাইন পেমেন্ট এবং অর্ডারের অবস্থা পরিচালনা করুন।',
+  'Stop trading ten messages to pick a meeting or service time. Let clients view real availability in their timezone, pick a slot, submit details, and receive instant confirmation.': 'একটি মিটিং বা সেবার সময় ঠিক করতে বারবার বার্তা আদান-প্রদান বন্ধ করুন। ক্লায়েন্টদের নিজস্ব টাইমজোনে প্রকৃত খালি সময় দেখতে, সময় বেছে নিতে, তথ্য জমা দিতে ও তাৎক্ষণিক নিশ্চিতকরণ পেতে দিন।',
+  'Put your workflow right in the hands of field teams and customers. Clean navigation, offline-friendly form queues, photo capture, and dependable sync back to your main system.': 'মাঠপর্যায়ের টিম ও গ্রাহকদের হাতে সরাসরি আপনার কাজের ধারা পৌঁছে দিন। সহজ নেভিগেশন, অফলাইনে ফর্ম জমা, ছবি ধারণ এবং মূল সিস্টেমে নির্ভরযোগ্য ডেটা সিঙ্ক সুবিধা দিন।',
+
+  // Work detail labels
+  '← Back to Outcomes': '← সাফল্যের উদাহরণে ফিরুন',
+  'Outcome': 'সাফল্য',
+  'The challenge': 'চ্যালেঞ্জ',
+  'The solution': 'সমাধান',
+  'Key deliverables': 'প্রধান সরবরাহযোগ্য বিষয়',
+  'Related build': 'সম্পর্কিত সমাধান',
+  'This outcome is powered by': 'এই সাফল্যের পেছনে রয়েছে',
+  'Discuss a Similar Build': 'এ ধরনের সমাধান নিয়ে আলোচনা করুন',
+  'Explore': 'দেখুন'
+
   // Common calls to action and labels
   'View details': 'বিস্তারিত দেখুন',
   'Learn more': 'আরও জানুন',
