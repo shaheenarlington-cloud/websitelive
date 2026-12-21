@@ -257,7 +257,7 @@ export function App() {
             className={`mobile-drawer-link${route.page === 'book' ? ' is-active' : ''}`}
             onClick={() => setMobileMenuOpen(false)}
           >
-            <span>{t("{t('Book 30 min Free Consultation')}")}</span>
+            <span>{t("Book 30 min Free Consultation")}</span>
             <span>→</span>
           </a>
         </nav>
@@ -395,7 +395,7 @@ function HomeView() {
                   <p className="build-card-desc">{t(build.shortDescription)}</p>
                   <div className="build-card-footer">
                     <span className="build-card-meta">{build.timeline}</span>
-                    <span className="card-open-link">Open →</span>
+                    <span className="card-open-link">{t('Open')} →</span>
                   </div>
                   <MinimalNeuroOverlay mode="card" />
                 </TiltCard>
@@ -425,14 +425,14 @@ function HomeView() {
               <Reveal key={outcome.slug} delay={idx * 75} className="reveal-stretch">
                 <TiltCard href={`#/work/${outcome.slug}`} className="build-card">
                   <div className="build-card-top">
-                    <span className="build-group-label">{outcome.category}</span>
+                    <span className="build-group-label">{t(outcome.category)}</span>
                     <span className="build-card-meta">{outcome.results[0].value}</span>
                   </div>
                   <h3 className="build-card-title">{outcome.title}</h3>
-                  <p className="build-card-desc">{outcome.summary}</p>
+                  <p className="build-card-desc">{t(outcome.summary)}</p>
                   <div className="build-card-footer">
                     <span className="build-card-meta">{outcome.relatedBuildName}</span>
-                    <span className="card-open-link">Open →</span>
+                    <span className="card-open-link">{t('Open')} →</span>
                   </div>
                   <MinimalNeuroOverlay mode="card" />
                 </TiltCard>
@@ -578,7 +578,7 @@ function ServiceDetailView({ rawId }: { rawId: string }) {
                   <p className="build-card-desc">{item.shortDescription}</p>
                   <div className="build-card-footer">
                     <span className="build-card-meta">{item.timeline}</span>
-                    <span className="card-open-link">Open →</span>
+                    <span className="card-open-link">{t('Open')} →</span>
                   </div>
                   <MinimalNeuroOverlay mode="card" />
                 </TiltCard>
@@ -618,16 +618,16 @@ function WorkView() {
         <div className="page-intro-copy">
           <p className="eyebrow">
             <NeuroIcon variant="synapse" size={15} />
-            Outcomes
+            {t('Outcomes')}
           </p>
-          <h1 className="page-title">Example solutions &amp; outcomes</h1>
+          <h1 className="page-title">{t('Example solutions & outcomes')}</h1>
           <p className="page-lead">
-            Real-world patterns showing how D4S Platform turns manual friction into calm, dependable workflows.
+            {t('Real-world patterns showing how D4S Platform turns manual friction into calm, dependable workflows.')}
           </p>
         </div>
 
         <div className="controls-bar">
-          <div className="filter-row" role="group" aria-label="Filter outcomes by category">
+          <div className="filter-row" role="group" aria-label={t('Filter outcomes by category')}>
             {(['All', ...BUILD_GROUPS] as const).map((group) => (
               <button
                 key={group}
@@ -636,7 +636,7 @@ function WorkView() {
                 aria-pressed={category === group}
                 onClick={() => setCategory(group)}
               >
-                <span>{group}</span>
+                <span>{t(group)}</span>
                 <span className="filter-count">{counts[group]}</span>
               </button>
             ))}
@@ -648,14 +648,14 @@ function WorkView() {
             <Reveal key={outcome.slug} delay={(idx % 2) * 70} className="reveal-stretch">
               <TiltCard href={`#/work/${outcome.slug}`} className="build-card">
                 <div className="build-card-top">
-                  <span className="build-group-label">{outcome.category}</span>
+                  <span className="build-group-label">{t(outcome.category)}</span>
                   <span className="build-card-meta">{outcome.results[0].value} · {outcome.results[0].label.split(' ').slice(0, 2).join(' ')}</span>
                 </div>
-                <h2 className="build-card-title">{outcome.title}</h2>
-                <p className="build-card-desc">{outcome.summary}</p>
+                <h2 className="build-card-title">{t(outcome.title)}</h2>
+                <p className="build-card-desc">{t(outcome.summary)}</p>
                 <div className="build-card-footer">
-                  <span className="build-card-meta">{outcome.clientContext}</span>
-                  <span className="card-open-link">Open →</span>
+                  <span className="build-card-meta">{t(outcome.clientContext)}</span>
+                  <span className="card-open-link">{t('Open')} →</span>
                 </div>
                 <MinimalNeuroOverlay mode="card" />
               </TiltCard>
@@ -737,17 +737,18 @@ function WorkDetailView({ rawSlug }: { rawSlug: string }) {
 }
 
 function ProcessView() {
+  const { t } = useLanguage();
   return (
     <section className="page-hero process-page" style={{ paddingBottom: 72 }}>
       <div className="container">
         <div className="page-intro-copy">
           <p className="eyebrow">
             <NeuroIcon variant="axon" size={15} />
-            How We Work
+            {t('How We Work')}
           </p>
-          <h1 className="page-title">A calm, structured delivery process</h1>
+          <h1 className="page-title">{t('A calm, structured delivery process')}</h1>
           <p className="page-lead">
-            Four clear stages from initial discovery call to production handover—so you always know what is being built and what happens next.
+            {t('Four clear stages from initial discovery call to production handover—so you always know what is being built and what happens next.')}
           </p>
         </div>
 
@@ -761,13 +762,13 @@ function ProcessView() {
               <div className="process-card">
                 <div className="process-top">
                   <span className="process-num">{step.number}</span>
-                  <span className="process-duration">{step.duration}</span>
+                  <span className="process-duration">{t(step.duration)}</span>
                 </div>
-                <h2 className="build-card-title">{step.title}</h2>
-                <p className="build-card-desc">{step.description}</p>
+                <h2 className="build-card-title">{t(step.title)}</h2>
+                <p className="build-card-desc">{t(step.description)}</p>
                 <ul className="check-list" style={{ marginTop: 'auto' }}>
                   {step.outputs.map((out) => (
-                    <li key={out}>{out}</li>
+                    <li key={out}>{t(out)}</li>
                   ))}
                 </ul>
               </div>
@@ -778,10 +779,10 @@ function ProcessView() {
         <div className="cta-panel">
           <div>
             <h2 className="section-title" style={{ marginBottom: 6 }}>
-              Start with Step 01
+              {t('Start with Step 01')}
             </h2>
             <p className="section-subtitle">
-              Book a free 30-minute consultation to map your highest-leverage workflow.
+              {t('Book a free 30-minute consultation to map your highest-leverage workflow.')}
             </p>
           </div>
           <a href="#/book" className="btn-primary">
@@ -794,16 +795,17 @@ function ProcessView() {
 }
 
 function AboutView() {
+  const { t } = useLanguage();
   return (
     <section className="page-hero" style={{ paddingBottom: 72 }}>
       <div className="container">
         <div className="page-intro-copy">
           <p className="eyebrow">
             <NeuroIcon variant="cluster" size={15} />
-            About D4S Platform
+            {t('About D4S Platform')}
           </p>
-          <h1 className="page-title">Design For Solution</h1>
-          <p className="page-lead">{FOUNDER.expertiseLine}</p>
+          <h1 className="page-title">{t('Design For Solution')}</h1>
+          <p className="page-lead">{t(FOUNDER.expertiseLine)}</p>
         </div>
         <div className="about-grid" style={{ marginBottom: 48 }}>
           <div className="founder-visual-wrap">
@@ -813,17 +815,17 @@ function AboutView() {
               <span className="founder-orbit-ring-inner" aria-hidden="true" />
               <div className="founder-ss-circle">
                 <span className="founder-ss-text">{FOUNDER.initials}</span>
-                <span className="founder-ss-sub">Dhaka</span>
+                <span className="founder-ss-sub">{t('Dhaka')}</span>
               </div>
             </div>
           </div>
 
           <div>
             <p className="page-lead" style={{ marginBottom: 22, maxWidth: '62ch' }}>
-              {FOUNDER.bio}
+              {t(FOUNDER.bio)}
             </p>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', margin: '0 0 26px' }}>
-              {FOUNDER.role} · {FOUNDER.location}
+              {t(FOUNDER.role)} · {t(FOUNDER.location)}
             </p>
             <a href="#/book" className="btn-primary">
               {t('Book 30 min Free Consultation')}
@@ -835,8 +837,8 @@ function AboutView() {
           {FOUNDER.principles.map((p, idx) => (
             <Reveal key={p.title} delay={idx * 75} className="reveal-stretch">
               <div className="glass-panel" style={{ height: '100%' }}>
-                <h2 className="detail-section-title">{p.title}</h2>
-                <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>{p.text}</p>
+                <h2 className="detail-section-title">{t(p.title)}</h2>
+                <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>{t(p.text)}</p>
               </div>
             </Reveal>
           ))}
