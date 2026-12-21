@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLanguage } from './i18n';
 import type { BuildGroup } from './data';
 import { ServicesPage } from './ServicesPage';
 import {
@@ -124,6 +125,7 @@ const NAV_ITEMS = [
 ];
 
 export function App() {
+  const { language, setLanguage, t } = useLanguage();
   const [hash, setHash] = useState<string>(() => window.location.hash || '#/');
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [scrollProgress, setScrollProgress] = useState<number>(0);
@@ -201,11 +203,12 @@ export function App() {
           </nav>
 
           <div className="header-actions">
+            <div className="language-switch" role="group" aria-label="Choose language"><button type="button" className={language === "en" ? "is-active" : ""} aria-pressed={language === "en"} onClick={() => setLanguage("en")}>EN</button><button type="button" className={language === "bn" ? "is-active" : ""} aria-pressed={language === "bn"} onClick={() => setLanguage("bn")}>বাংলা</button></div>
             <a href="#/book" className="header-cta header-cta-desktop">
-              Book Free Call
+              {t("Book Free Call")}
             </a>
             <a href="#/book" className="header-cta header-cta-mobile">
-              Book Free
+              {t("Book Free")}
             </a>
             <button
               type="button"
@@ -235,7 +238,7 @@ export function App() {
             className={`mobile-drawer-link${route.page === 'home' ? ' is-active' : ''}`}
             onClick={() => setMobileMenuOpen(false)}
           >
-            <span>Home</span>
+            <span>{t("Home")}</span>
             <span>→</span>
           </a>
           {NAV_ITEMS.map((item) => (
@@ -245,7 +248,7 @@ export function App() {
               className={`mobile-drawer-link${item.match.includes(route.page) ? ' is-active' : ''}`}
               onClick={() => setMobileMenuOpen(false)}
             >
-              <span>{item.label}</span>
+              <span>{t(item.label)}</span>
               <span>→</span>
             </a>
           ))}
@@ -254,7 +257,7 @@ export function App() {
             className={`mobile-drawer-link${route.page === 'book' ? ' is-active' : ''}`}
             onClick={() => setMobileMenuOpen(false)}
           >
-            <span>Book 30 min Free Consultation</span>
+            <span>{t("Book 30 min Free Consultation")}</span>
             <span>→</span>
           </a>
         </nav>
@@ -294,12 +297,12 @@ export function App() {
           </div>
 
           <nav className="footer-links" aria-label="Footer navigation">
-            <a href="#/" className="footer-link">Home</a>
-            <a href="#/services" className="footer-link">Services</a>
-            <a href="#/work" className="footer-link">Work</a>
-            <a href="#/process" className="footer-link">Process</a>
-            <a href="#/about" className="footer-link">About</a>
-            <a href="#/book" className="footer-link">Book</a>
+            <a href="#/" className="footer-link">{t("Home")}</a>
+            <a href="#/services" className="footer-link">{t("Services")}</a>
+            <a href="#/work" className="footer-link">{t("Work")}</a>
+            <a href="#/process" className="footer-link">{t("Process")}</a>
+            <a href="#/about" className="footer-link">{t("About")}</a>
+            <a href="#/book" className="footer-link">{t("Book")}</a>
           </nav>
 
           <MinimalNeuroOverlay mode="divider" />

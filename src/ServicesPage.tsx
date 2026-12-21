@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useLanguage } from './i18n';
 import { BUILDS } from './data';
 import { BuildEmblem } from './components/BuildEmblem';
 import { Reveal } from './components/Reveal';
@@ -12,6 +13,7 @@ const categoryOf = (group: string): Exclude<Category, 'All'> =>
 const bookingHref = (name: string) => '#/book?topic=' + encodeURIComponent(name);
 
 export function ServicesPage() {
+  const { t } = useLanguage();
   const [active, setActive] = useState<Category>('All');
   const featured = BUILDS.filter((build) => build.featured);
   const remaining = BUILDS.filter((build) => !build.featured);
@@ -48,18 +50,18 @@ export function ServicesPage() {
       <TiltCard href={bookingHref(build.name)} className="build-card services-build-card">
         <div className="build-card-top">
           <BuildEmblem variant={build.emblem} delayIndex={index} />
-          <span className="build-group-label">{categoryOf(build.group)}</span>
+          <span className="build-group-label">{t(categoryOf(build.group))}</span>
         </div>
         <h3 className="build-card-title">{build.name}</h3>
         <p className="build-card-desc">{build.shortDescription}</p>
-        <p className="services-best-for"><strong>Best for:</strong> {build.bestFor}</p>
+        <p className="services-best-for"><strong>{t("Best for:")}</strong> {build.bestFor}</p>
         <ul className="check-list services-includes">
-          {build.whatYouGet.slice(0, 3).map((item) => <li key={item}>{item}</li>)}
+          {build.whatYouGet.slice(0, 3).map((item) => <li key={item}>{t(item)}</li>)}
         </ul>
         <div className="build-card-footer">
           <span className="build-card-meta">{build.timeline}</span>
           <span className="card-open-link">
-            Discuss this build <span aria-hidden="true">↗</span>
+            {t("Discuss this build")} <span aria-hidden="true">↗</span>
           </span>
         </div>
         <MinimalNeuroOverlay mode="card" />
@@ -74,14 +76,14 @@ export function ServicesPage() {
           <div className="page-intro-copy">
             <p className="eyebrow">
               <NeuroIcon variant="cluster" size={15} />
-              Services
+              {t("Services")}
             </p>
-            <h1 className="page-title">Systems that keep working after you log off</h1>
+            <h1 className="page-title">{t("Systems that keep working after you log off")}</h1>
             <p className="page-lead">
-              Practical automation, focused business software, and web applications built around the way your team works.
+              {t("Practical automation, focused business software, and web applications built around the way your team works.")}
             </p>
             <a className="btn-primary services-page-cta" href="#/book">
-              Discuss your project <span aria-hidden="true">→</span>
+              {t("Discuss your project")} <span aria-hidden="true">→</span>
             </a>
           </div>
           <div className="controls-bar services-controls">
@@ -94,7 +96,7 @@ export function ServicesPage() {
                   className={`filter-btn${active === category ? ' is-active' : ''}`}
                   onClick={() => setActive(category)}
                 >
-                  {category}
+                  {t(category)}
                   <span className="filter-count">{counts[category]}</span>
                 </button>
               ))}
@@ -118,7 +120,7 @@ export function ServicesPage() {
                 <div className="services-group" key={group}>
                   <div className="section-head">
                     <div>
-                      <p className="eyebrow">Explore our capabilities</p>
+                      <p className="eyebrow">{t("Explore our capabilities")}</p>
                       <h2 className="section-title">{group}</h2>
                     </div>
                   </div>
@@ -144,8 +146,8 @@ export function ServicesPage() {
         <div className="container">
           <div className="section-head">
             <div>
-              <p className="eyebrow">A clear path forward</p>
-              <h2 className="section-title">From first conversation to handover</h2>
+              <p className="eyebrow">{t("A clear path forward")}</p>
+              <h2 className="section-title">{t("From first conversation to handover")}</h2>
             </div>
           </div>
           <div className="process-grid services-process-grid">
@@ -160,8 +162,8 @@ export function ServicesPage() {
                   <div className="process-top">
                     <span className="process-num">{number}</span>
                   </div>
-                  <h3 className="detail-section-title">{title}</h3>
-                  <p className="services-process-copy">{description}</p>
+                  <h3 className="detail-section-title">{t(title)}</h3>
+                  <p className="services-process-copy">{t(description)}</p>
                 </article>
               </Reveal>
             ))}
@@ -172,8 +174,8 @@ export function ServicesPage() {
       <section className="section">
         <div className="container">
           <div className="glass-panel services-handover-panel">
-            <p className="eyebrow">A useful handover</p>
-            <h2 className="section-title">What you receive</h2>
+            <p className="eyebrow">{t("A useful handover")}</p>
+            <h2 className="section-title">{t("What you receive")}</h2>
             <ul className="services-handover-list">
               {[
                 'Working system',
@@ -190,13 +192,13 @@ export function ServicesPage() {
         <div className="container">
           <div className="cta-panel services-final-cta">
             <div>
-              <p className="eyebrow">Next step</p>
-              <h2 className="section-title">Let’s make the work flow better.</h2>
+              <p className="eyebrow">{t("Next step")}</p>
+              <h2 className="section-title">{t("Let’s make the work flow better.")}</h2>
               <p className="section-subtitle">
-                Tell us what you need to improve or build, and we’ll discuss a practical next step.
+                {t("Tell us what you need to improve or build, and we’ll discuss a practical next step.")}
               </p>
             </div>
-            <a className="btn-primary" href="#/book">Contact D4S <span aria-hidden="true">→</span></a>
+            <a className="btn-primary" href="#/book">{t("Contact D4S")} <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
