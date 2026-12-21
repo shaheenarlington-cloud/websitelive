@@ -140,8 +140,7 @@ const dictionary: Record<string, string> = {
   '4 – 8 weeks': '৪–৮ সপ্তাহ',
   '4 – 7 weeks': '৪–৭ সপ্তাহ',
   '5 – 10 weeks': '৫–১০ সপ্তাহ',
-  '5 – 9 weeks': '৫–৯ সপ্তাহ'
-
+  '5 – 9 weeks': '৫–৯ সপ্তাহ',
 
   'Outcomes': 'সাফল্যের উদাহরণ',
   'Example solutions & outcomes': 'সমাধান ও সাফল্যের উদাহরণ',
@@ -195,10 +194,9 @@ const dictionary: Record<string, string> = {
   'Replaced paper plot binders and manual installment ledgers with LandFlow AI so legal, sales, and management work from one accurate source.': 'কাগজের প্লট ফাইল ও হাতে রাখা কিস্তির হিসাবের বদলে LandFlow AI ব্যবহার করে আইন, বিক্রয় ও ব্যবস্থাপনা বিভাগকে একই নির্ভুল তথ্যভান্ডারে আনা হয়েছে।',
   'Connected website inquiries, qualification rules, consultation scheduling, and client onboarding checklists into one unattended workflow.': 'ওয়েবসাইটের অনুসন্ধান, যোগ্যতা যাচাই, পরামর্শের সময় নির্ধারণ ও ক্লায়েন্ট অন্তর্ভুক্তির চেকলিস্টকে একটি স্বয়ংক্রিয় প্রক্রিয়ায় যুক্ত করা হয়েছে।',
   'Unified counter checkout, warehouse stock transfers, supplier purchase orders, and daily closing cash summaries across all branches.': 'সব শাখার কাউন্টার বিক্রয়, গুদামের স্টক স্থানান্তর, সরবরাহকারীর ক্রয়াদেশ ও দৈনিক নগদ হিসাব একত্র করা হয়েছে।',
-  'Streamlined appointment requests, serial pacing, digital patient intake, and reminder messages so reception stays calm during peak hours.': 'ব্যস্ত সময়েও রিসেপশনের কাজ সহজ রাখতে অ্যাপয়েন্টমেন্ট, সিরিয়াল ব্যবস্থাপনা, ডিজিটাল রোগী নিবন্ধন ও অনুস্মারক বার্তা সুশৃঙ্খল করা হয়েছে।'
+  'Streamlined appointment requests, serial pacing, digital patient intake, and reminder messages so reception stays calm during peak hours.': 'ব্যস্ত সময়েও রিসেপশনের কাজ সহজ রাখতে অ্যাপয়েন্টমেন্ট, সিরিয়াল ব্যবস্থাপনা, ডিজিটাল রোগী নিবন্ধন ও অনুস্মারক বার্তা সুশৃঙ্খল করা হয়েছে।',
 
   // Common calls to action and labels
-  'Open': 'খুলুন',
   'View details': 'বিস্তারিত দেখুন',
   'Learn more': 'আরও জানুন',
   'Get started': 'শুরু করুন',
