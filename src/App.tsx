@@ -257,7 +257,7 @@ export function App() {
             className={`mobile-drawer-link${route.page === 'book' ? ' is-active' : ''}`}
             onClick={() => setMobileMenuOpen(false)}
           >
-            <span>{t("Book 30 min Free Consultation")}</span>
+            <span>{t("{t('Book 30 min Free Consultation')}")}</span>
             <span>→</span>
           </a>
         </nav>
@@ -320,6 +320,7 @@ export function App() {
 }
 
 function HomeView() {
+  const { t } = useLanguage();
   const featuredBuilds = BUILDS.filter((b) => POPULAR_BUILD_IDS.includes(b.id)).slice(0, 6);
   const featuredOutcomes = OUTCOMES.slice(0, 3);
 
@@ -330,17 +331,17 @@ function HomeView() {
           <div>
             <p className="eyebrow">
               <NeuroIcon variant="dendrite" size={15} />
-              Design For Solution · Dhaka
+              {t('Design For Solution · Dhaka')}
             </p>
             <h1 className="hero-headline">
               <span className="d4s-animated-word">D4S</span> systems that keep working after you log off
             </h1>
             <p className="hero-sub">
-              AI workflow automation, focused business software, and fast web applications built for teams in Bangladesh and beyond.
+              {t('AI workflow automation, focused business software, and fast web applications built for teams in Bangladesh and beyond.')}
             </p>
             <div className="hero-cta-wrap">
               <a href="#/book" className="btn-primary">
-                Book 30 min Free Consultation
+                {t('Book 30 min Free Consultation')}
               </a>
             </div>
             <DhakaClock />
@@ -354,10 +355,10 @@ function HomeView() {
         <div className="container">
           <div className="stats-grid">
             {HOME_STATS.map((stat, idx) => (
-              <Reveal key={stat.label} delay={idx * 65} className="reveal-stretch">
+              <Reveal key={t(stat.label)} delay={idx * 65} className="reveal-stretch">
                 <div className="stat-card" style={{ height: '100%' }}>
                   <p className="stat-value">{stat.value}</p>
-                  <p className="stat-label">{stat.label}</p>
+                  <p className="stat-label">{t(stat.label)}</p>
                 </div>
               </Reveal>
             ))}
@@ -370,14 +371,14 @@ function HomeView() {
           <Reveal>
             <div className="section-head">
               <div>
-                <p className="eyebrow">Services, Software &amp; Web Apps</p>
-                <h2 className="section-title">One merged build list, ready to deploy</h2>
+                <p className="eyebrow">{t('Services, Software & Web Apps')}</p>
+                <h2 className="section-title">{t('One merged build list, ready to deploy')}</h2>
                 <p className="section-subtitle">
-                  From workflow automation to LandFlow AI and D4S Tax Intelligence—explore every build and see what you get.
+                  {t('From workflow automation to LandFlow AI and D4S Tax Intelligence—explore every build and see what you get.')}
                 </p>
               </div>
               <a href="#/services" className="text-link">
-                View all {BUILDS.length} builds →
+                 {t('View all builds')} {BUILDS.length} →
               </a>
             </div>
           </Reveal>
@@ -391,7 +392,7 @@ function HomeView() {
                     <span className="build-group-label">{build.group}</span>
                   </div>
                   <h3 className="build-card-title">{build.name}</h3>
-                  <p className="build-card-desc">{build.shortDescription}</p>
+                  <p className="build-card-desc">{t(build.shortDescription)}</p>
                   <div className="build-card-footer">
                     <span className="build-card-meta">{build.timeline}</span>
                     <span className="card-open-link">Open →</span>
@@ -410,11 +411,11 @@ function HomeView() {
           <Reveal>
             <div className="section-head">
               <div>
-                <p className="eyebrow">Selected Outcomes</p>
-                <h2 className="section-title">Calm systems, measurable relief</h2>
+                <p className="eyebrow">{t('Selected Outcomes')}</p>
+                <h2 className="section-title">{t('Calm systems, measurable relief')}</h2>
               </div>
               <a href="#/work" className="text-link">
-                See all outcomes →
+                {t('See all outcomes')} →
               </a>
             </div>
           </Reveal>
@@ -447,16 +448,16 @@ function HomeView() {
             <div className="cta-panel cta-panel--particles">
               <ParticleNeuron intensity={1} autoFire interactive />
               <div>
-                <p className="eyebrow">Start Simply</p>
+                <p className="eyebrow">{t('Start Simply')}</p>
                 <h2 className="section-title" style={{ marginBottom: 6 }}>
-                  Ready to remove repetitive work?
+                  {t('Ready to remove repetitive work?')}
                 </h2>
                 <p className="section-subtitle">
-                  Bring one stubborn workflow or product idea to a free 30-minute consultation.
+                  {t('Bring one stubborn workflow or product idea to a free 30-minute consultation.')}
                 </p>
               </div>
               <a href="#/book" className="btn-primary">
-                Book 30 min Free Consultation
+                {t('Book 30 min Free Consultation')}
               </a>
             </div>
           </Reveal>
@@ -499,7 +500,7 @@ function ServiceDetailView({ rawId }: { rawId: string }) {
                 </div>
               </div>
               <p className="page-lead" style={{ marginBottom: 16 }}>
-                {build.shortDescription}
+                {t(build.shortDescription)}
               </p>
               <p style={{ margin: 0, color: 'var(--text-secondary)' }}>{build.description}</p>
             </div>
@@ -783,7 +784,7 @@ function ProcessView() {
             </p>
           </div>
           <a href="#/book" className="btn-primary">
-            Book 30 min Free Consultation
+            {t('Book 30 min Free Consultation')}
           </a>
         </div>
       </div>
@@ -824,7 +825,7 @@ function AboutView() {
               {FOUNDER.role} · {FOUNDER.location}
             </p>
             <a href="#/book" className="btn-primary">
-              Book 30 min Free Consultation
+              {t('Book 30 min Free Consultation')}
             </a>
           </div>
         </div>
