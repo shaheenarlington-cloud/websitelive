@@ -334,7 +334,7 @@ function HomeView() {
               {t('Design For Solution · Dhaka')}
             </p>
             <h1 className="hero-headline">
-              <span className="d4s-animated-word">D4S</span> systems that keep working after you log off
+              <span className="d4s-animated-word">D4S</span> {t('systems that keep working after you log off')}
             </h1>
             <p className="hero-sub">
               {t('AI workflow automation, focused business software, and fast web applications built for teams in Bangladesh and beyond.')}
@@ -389,7 +389,7 @@ function HomeView() {
                 <TiltCard href={`#/services/${build.id}`} className="build-card">
                   <div className="build-card-top">
                     <BuildEmblem variant={build.emblem} delayIndex={idx} />
-                    <span className="build-group-label">{build.group}</span>
+                    <span className="build-group-label">{t(build.group)}</span>
                   </div>
                   <h3 className="build-card-title">{build.name}</h3>
                   <p className="build-card-desc">{t(build.shortDescription)}</p>
@@ -470,6 +470,7 @@ function HomeView() {
 function ServicesView() { return <ServicesPage />; }
 
 function ServiceDetailView({ rawId }: { rawId: string }) {
+  const { t } = useLanguage();
   const build = resolveBuild(rawId);
 
   if (!build) {
@@ -502,20 +503,20 @@ function ServiceDetailView({ rawId }: { rawId: string }) {
               <p className="page-lead" style={{ marginBottom: 16 }}>
                 {t(build.shortDescription)}
               </p>
-              <p style={{ margin: 0, color: 'var(--text-secondary)' }}>{build.description}</p>
+              <p style={{ margin: 0, color: 'var(--text-secondary)' }}>{t(build.description)}</p>
             </div>
 
             <div className="glass-panel">
-              <h2 className="detail-section-title">What you get</h2>
+              <h2 className="detail-section-title">{t('What you get')}</h2>
               <ul className="check-list">
                 {build.whatYouGet.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>{t(item)}</li>
                 ))}
               </ul>
             </div>
 
             <div className="glass-panel">
-              <h2 className="detail-section-title">Sample workflow</h2>
+              <h2 className="detail-section-title">{t('Sample workflow')}</h2>
               <div className="axon-track-wrap axon-track-wrap--compact">
                 <MyelinAxonProcess steps={build.sampleFlow.length} autoFire intensity={0.95} />
               </div>
@@ -523,36 +524,36 @@ function ServiceDetailView({ rawId }: { rawId: string }) {
                 {build.sampleFlow.map((stage, i) => (
                   <div key={stage} className="flow-step">
                     <span className="flow-step-num">0{i + 1}</span>
-                    <span className="flow-step-text">{stage}</span>
+                    <span className="flow-step-text">{t(stage)}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="glass-panel">
-              <h2 className="detail-section-title">Common scenarios</h2>
+              <h2 className="detail-section-title">{t('Common scenarios')}</h2>
               <ul className="check-list">
                 {build.scenarios.map((sc) => (
-                  <li key={sc}>{sc}</li>
+                  <li key={sc}>{t(sc)}</li>
                 ))}
               </ul>
             </div>
           </div>
 
           <aside className="glass-panel">
-            <h2 className="detail-section-title">Build overview</h2>
+            <h2 className="detail-section-title">{t('Build overview')}</h2>
             <div className="detail-kv">
               <div className="detail-kv-row">
-                <span className="detail-kv-label">Category</span>
+                <span className="detail-kv-label">{t('Category')}</span>
                 <span className="detail-kv-value">{build.group}</span>
               </div>
               <div className="detail-kv-row">
-                <span className="detail-kv-label">Typical timeline</span>
+                <span className="detail-kv-label">{t('Typical timeline')}</span>
                 <span className="detail-kv-value">{build.timeline}</span>
               </div>
               <div className="detail-kv-row">
-                <span className="detail-kv-label">Best suited for</span>
-                <span className="detail-kv-value">{build.bestFor}</span>
+                <span className="detail-kv-label">{t('Best suited for')}</span>
+                <span className="detail-kv-value">{t(build.bestFor)}</span>
               </div>
             </div>
             <a href={bookingHref(build.name)} className="btn-primary" style={{ width: '100%' }}>
