@@ -423,7 +423,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                 {t('Book another')}
               </button>
               <button type="button" className="btn-secondary" onClick={() => { clearStoredRecord(); onNavigate('#/'); }}>
-                {t('{t('Back')} home')}
+                {t('Back home')}
               </button>
             </div>
           </div>
@@ -801,7 +801,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
               </div>
               <div className="summary-row">
                 <span className="summary-label">{t('Topic')}</span>
-                <span className="summary-value">{form.topic || '—'}</span>
+                <span className="summary-value">{form.topic ? t(form.topic) : '—'}</span>
               </div>
               <div className="summary-row">
                 <span className="summary-label">{t('Goal')}</span>
@@ -809,7 +809,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
               </div>
               <div className="summary-row">
                 <span className="summary-label">{t('Timeline')}</span>
-                <span className="summary-value">{form.timeline}</span>
+                <span className="summary-value">{t(form.timeline)}</span>
               </div>
               <div className="summary-row">
                 <span className="summary-label">{t('Date (Dhaka)')}</span>
@@ -821,7 +821,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
               </div>
               <div className="summary-row">
                 <span className="summary-label">{t('Budget')}</span>
-                <span className="summary-value">{form.budget}</span>
+                <span className="summary-value">{t(form.budget)}</span>
               </div>
               {form.name && (
                 <div className="summary-row">
