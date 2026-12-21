@@ -197,7 +197,7 @@ const dictionary: Record<string, string> = {
   'Studios, agencies, consultants, and growing businesses': 'স্টুডিও, এজেন্সি, পরামর্শক ও বর্ধনশীল ব্যবসা',
   'D2C brands, retail stores, and specialty product sellers': 'D2C ব্র্যান্ড, রিটেইল স্টোর ও বিশেষায়িত পণ্য বিক্রেতা',
   'Consultants, clinics, salons, venues, and service studios': 'পরামর্শক, ক্লিনিক, সেলুন, ভেন্যু ও সেবাকেন্দ্র',
-  'Field sales teams, delivery networks, and consumer services': 'মাঠপর্যায়ের বিক্রয় টিম, ডেলিভারি নেটওয়ার্ক ও ভোক্তাসেবা প্রতিষ্ঠান'
+  'Field sales teams, delivery networks, and consumer services': 'মাঠপর্যায়ের বিক্রয় টিম, ডেলিভারি নেটওয়ার্ক ও ভোক্তাসেবা প্রতিষ্ঠান',
 
   // Common calls to action and labels
   'View details': 'বিস্তারিত দেখুন',
