@@ -196,7 +196,7 @@ export function App() {
                   href={item.href}
                   className={`nav-link${active ? ' is-active' : ''}`}
                 >
-                  {item.label}
+                  {t(item.label)}
                 </a>
               );
             })}

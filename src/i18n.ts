@@ -178,6 +178,27 @@ const dictionary: Record<string, string> = {
   'Unified counter checkout, warehouse stock transfers, supplier purchase orders, and daily closing cash summaries across all branches.': 'সব শাখার কাউন্টার বিক্রয়, গুদামের স্টক স্থানান্তর, সরবরাহকারীর ক্রয়াদেশ ও দৈনিক নগদ হিসাব একত্র করা হয়েছে।',
   'Streamlined appointment requests, serial pacing, digital patient intake, and reminder messages so reception stays calm during peak hours.': 'ব্যস্ত সময়েও রিসেপশনের কাজ সহজ রাখতে অ্যাপয়েন্টমেন্ট, সিরিয়াল ব্যবস্থাপনা, ডিজিটাল রোগী নিবন্ধন ও অনুস্মারক বার্তা সুশৃঙ্খল করা হয়েছে।',
 
+
+  'Growing agencies, consultancies, and operations-heavy teams': 'বর্ধনশীল এজেন্সি, কনসালটেন্সি ও পরিচালনানির্ভর টিম',
+  'Distribution businesses, multi-branch operators, and service firms': 'ডিস্ট্রিবিউশন ব্যবসা, একাধিক শাখার প্রতিষ্ঠান ও সেবাদানকারী সংস্থা',
+  'Accounting practices, logistics teams, and real estate offices': 'অ্যাকাউন্টিং প্রতিষ্ঠান, লজিস্টিকস টিম ও রিয়েল এস্টেট অফিস',
+  'Finance leads, e-commerce teams, and multi-channel businesses': 'অর্থ বিভাগের দায়িত্বশীল ব্যক্তি, ই-কমার্স টিম ও বহু-চ্যানেলের ব্যবসা',
+  'Land developers, real estate agencies, and legal verification teams': 'ভূমি উন্নয়নকারী প্রতিষ্ঠান, রিয়েল এস্টেট এজেন্সি ও আইনগত যাচাই টিম',
+  'VAT consultancies, tax practitioners, and accounting firms': 'VAT কনসালটেন্সি, কর পেশাজীবী ও হিসাবরক্ষণ প্রতিষ্ঠান',
+  'SMEs replacing spreadsheets and disconnected chat threads': 'স্প্রেডশিট ও বিচ্ছিন্ন চ্যাটনির্ভরতা কমাতে চাওয়া ক্ষুদ্র ও মাঝারি প্রতিষ্ঠান',
+  'Agencies, consultancies, legal firms, and B2B service providers': 'এজেন্সি, কনসালটেন্সি, আইন প্রতিষ্ঠান ও B2B সেবাদাতা',
+  'Retail chains, pharmacies, hardware stores, and wholesalers': 'রিটেইল চেইন, ফার্মেসি, হার্ডওয়্যার দোকান ও পাইকারি ব্যবসা',
+  'Companies with 15 to 500 staff across offices or branches': 'বিভিন্ন অফিস বা শাখায় ১৫–৫০০ কর্মী থাকা প্রতিষ্ঠান',
+  'Schools, coaching centers, training institutes, and colleges': 'স্কুল, কোচিং সেন্টার, প্রশিক্ষণ প্রতিষ্ঠান ও কলেজ',
+  'Private clinics, diagnostic centers, and specialist chambers': 'বেসরকারি ক্লিনিক, ডায়াগনস্টিক সেন্টার ও বিশেষজ্ঞ চিকিৎসকের চেম্বার',
+  'Service firms, freelancers, agencies, and B2B suppliers': 'সেবাদানকারী প্রতিষ্ঠান, ফ্রিল্যান্সার, এজেন্সি ও B2B সরবরাহকারী',
+  'SaaS founders, membership clubs, ISP/utility services, and retainers': 'SaaS প্রতিষ্ঠাতা, সদস্যভিত্তিক ক্লাব, ISP/ইউটিলিটি সেবা ও নিয়মিত চুক্তিভিত্তিক প্রতিষ্ঠান',
+  'Founders and teams building a custom digital product': 'নিজস্ব ডিজিটাল পণ্য তৈরি করছেন এমন উদ্যোক্তা ও টিম',
+  'Studios, agencies, consultants, and growing businesses': 'স্টুডিও, এজেন্সি, পরামর্শক ও বর্ধনশীল ব্যবসা',
+  'D2C brands, retail stores, and specialty product sellers': 'D2C ব্র্যান্ড, রিটেইল স্টোর ও বিশেষায়িত পণ্য বিক্রেতা',
+  'Consultants, clinics, salons, venues, and service studios': 'পরামর্শক, ক্লিনিক, সেলুন, ভেন্যু ও সেবাকেন্দ্র',
+  'Field sales teams, delivery networks, and consumer services': 'মাঠপর্যায়ের বিক্রয় টিম, ডেলিভারি নেটওয়ার্ক ও ভোক্তাসেবা প্রতিষ্ঠান',
+
   // Common calls to action and labels
   'View details': 'বিস্তারিত দেখুন',
   'Learn more': 'আরও জানুন',

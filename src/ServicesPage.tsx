@@ -182,7 +182,7 @@ export function ServicesPage() {
                 'Clear documentation',
                 'Handover walkthrough',
                 'Support terms agreed before work starts',
-              ].map((item) => <li key={item}>{item}</li>)}
+              ].map((item) => <li key={item}>{t(item)}</li>)}
             </ul>
           </div>
         </div>
