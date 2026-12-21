@@ -183,7 +183,7 @@ export function App() {
             <D4SMark size={36} />
             <span className="brand-text">
               <span className="brand-name">{SITE.brand}</span>
-              <span className="brand-sub">{SITE.fullName}</span>
+              <span className="brand-sub">{t(SITE.fullName)}</span>
             </span>
           </a>
 
@@ -291,7 +291,7 @@ export function App() {
             <a href="#/" className="footer-brand-link" aria-label="D4S Platform Home">
               <D4SMark size={40} />
               <span className="footer-brand-name">
-                {SITE.brand} — {SITE.fullName}
+                {SITE.brand} — {t(SITE.fullName)}
               </span>
             </a>
           </div>
