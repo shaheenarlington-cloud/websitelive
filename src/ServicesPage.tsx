@@ -53,8 +53,8 @@ export function ServicesPage() {
           <span className="build-group-label">{t(categoryOf(build.group))}</span>
         </div>
         <h3 className="build-card-title">{build.name}</h3>
-        <p className="build-card-desc">{build.shortDescription}</p>
-        <p className="services-best-for"><strong>{t("Best for:")}</strong> {build.bestFor}</p>
+        <p className="build-card-desc">{t(build.shortDescription)}</p>
+        <p className="services-best-for"><strong>{t("Best for:")}</strong> {t(build.bestFor)}</p>
         <ul className="check-list services-includes">
           {build.whatYouGet.slice(0, 3).map((item) => <li key={item}>{t(item)}</li>)}
         </ul>
@@ -121,7 +121,7 @@ export function ServicesPage() {
                   <div className="section-head">
                     <div>
                       <p className="eyebrow">{t("Explore our capabilities")}</p>
-                      <h2 className="section-title">{group}</h2>
+                      <h2 className="section-title">{t(group)}</h2>
                     </div>
                   </div>
                   <div className="cards-grid cards-grid--two services-cards-grid">
