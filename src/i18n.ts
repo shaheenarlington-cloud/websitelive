@@ -1,29 +1,155 @@
 import { useEffect, useState } from 'react';
+
 export type Language = 'en' | 'bn';
-const dictionary: Record<string,string> = {
-'Services':'সেবাসমূহ','Work':'কাজের নমুনা','Process':'কাজের প্রক্রিয়া','About':'আমাদের সম্পর্কে','Home':'হোম','Book':'বুকিং',
-'Book Free Call':'বিনামূল্যে কথা বলুন','Book Free':'বিনামূল্যে বুক করুন',
-'Systems that keep working after you log off':'আপনি অফলাইনে থাকলেও কাজ চালিয়ে যায়—এমন স্মার্ট সিস্টেম',
-'Practical automation, focused business software, and web applications built around the way your team works.':'আপনার টিমের কাজের ধরন অনুযায়ী তৈরি ব্যবহারিক অটোমেশন, ব্যবসায়িক সফটওয়্যার ও ওয়েব অ্যাপ্লিকেশন।',
-'Discuss your project':'আপনার প্রকল্প নিয়ে আলোচনা করুন','All':'সব','Automation':'অটোমেশন','Software':'সফটওয়্যার','Web Apps':'ওয়েব অ্যাপ',
-'Best for:':'উপযোগী:','Discuss this build':'এই সমাধান নিয়ে আলোচনা করুন',
-'Explore our capabilities':'আমাদের সক্ষমতাগুলো দেখুন','A clear path forward':'সামনে এগোনোর সুস্পষ্ট পথ',
-'From first conversation to handover':'প্রথম আলোচনা থেকে হস্তান্তর পর্যন্ত',
-'Discover':'অনুসন্ধান','Understand the workflow and the problem to solve.':'কাজের ধারা ও সমাধানযোগ্য সমস্যা বুঝে নেওয়া।',
-'Design':'পরিকল্পনা','Shape the approach, scope, and practical details.':'পদ্ধতি, কাজের পরিধি ও বাস্তব দিকগুলো নির্ধারণ।',
-'Build':'তৈরি','Develop and check the agreed system.':'সম্মত সিস্টেম তৈরি ও পরীক্ষা করা।',
-'Handover':'হস্তান্তর','Walk through the system and hand over documentation.':'সিস্টেম বুঝিয়ে দেওয়া ও প্রয়োজনীয় ডকুমেন্ট হস্তান্তর।',
-'A useful handover':'কার্যকর হস্তান্তর','What you receive':'আপনি যা পাবেন','Working system':'কার্যকর সিস্টেম',
-'Clear documentation':'স্পষ্ট ডকুমেন্টেশন','Handover walkthrough':'সিস্টেম ব্যবহারের নির্দেশনা',
-'Support terms agreed before work starts':'কাজ শুরুর আগে নির্ধারিত সাপোর্টের শর্ত',
-'Next step':'পরবর্তী ধাপ','Let’s make the work flow better.':'চলুন, কাজের প্রবাহ আরও সহজ করি।',
-'Tell us what you need to improve or build, and we’ll discuss a practical next step.':'আপনি কী উন্নত করতে বা তৈরি করতে চান জানান—আমরা বাস্তবসম্মত পরবর্তী পদক্ষেপ নিয়ে আলোচনা করব।',
-'Contact D4S':'D4S-এর সাথে যোগাযোগ করুন','Book 30 min Free Consultation':'৩০ মিনিটের বিনামূল্যের পরামর্শ নিন'
+
+const dictionary: Record<string, string> = {
+  'Services': 'সেবাসমূহ',
+  'Work': 'কাজের নমুনা',
+  'Process': 'কাজের প্রক্রিয়া',
+  'About': 'আমাদের সম্পর্কে',
+  'Home': 'হোম',
+  'Book': 'বুকিং',
+  'Book Free Call': 'বিনামূল্যে কথা বলুন',
+  'Book Free': 'বিনামূল্যে বুক করুন',
+  'Systems that keep working after you log off': 'আপনি অফলাইনে থাকলেও কাজ চালিয়ে যায়—এমন স্মার্ট সিস্টেম',
+  'Practical automation, focused business software, and web applications built around the way your team works.': 'আপনার টিমের কাজের ধরন অনুযায়ী তৈরি ব্যবহারিক অটোমেশন, ব্যবসায়িক সফটওয়্যার ও ওয়েব অ্যাপ্লিকেশন।',
+  'Discuss your project': 'আপনার প্রকল্প নিয়ে আলোচনা করুন',
+  'All': 'সব',
+  'Automation': 'অটোমেশন',
+  'Software': 'সফটওয়্যার',
+  'Web Apps': 'ওয়েব অ্যাপ',
+  'Best for:': 'উপযোগী:',
+  'Discuss this build': 'এই সমাধান নিয়ে আলোচনা করুন',
+  'Explore our capabilities': 'আমাদের সক্ষমতাগুলো দেখুন',
+  'A clear path forward': 'সামনে এগোনোর সুস্পষ্ট পথ',
+  'From first conversation to handover': 'প্রথম আলোচনা থেকে হস্তান্তর পর্যন্ত',
+  'Discover': 'অনুসন্ধান',
+  'Understand the workflow and the problem to solve.': 'কাজের ধারা ও সমাধানযোগ্য সমস্যা বুঝে নেওয়া।',
+  'Design': 'পরিকল্পনা',
+  'Shape the approach, scope, and practical details.': 'পদ্ধতি, কাজের পরিধি ও বাস্তব দিকগুলো নির্ধারণ।',
+  'Build': 'তৈরি',
+  'Develop and check the agreed system.': 'সম্মত সিস্টেম তৈরি ও পরীক্ষা করা।',
+  'Handover': 'হস্তান্তর',
+  'Walk through the system and hand over documentation.': 'সিস্টেম বুঝিয়ে দেওয়া ও প্রয়োজনীয় ডকুমেন্ট হস্তান্তর।',
+  'A useful handover': 'কার্যকর হস্তান্তর',
+  'What you receive': 'আপনি যা পাবেন',
+  'Working system': 'কার্যকর সিস্টেম',
+  'Clear documentation': 'স্পষ্ট ডকুমেন্টেশন',
+  'Handover walkthrough': 'সিস্টেম ব্যবহারের নির্দেশনা',
+  'Support terms agreed before work starts': 'কাজ শুরুর আগে নির্ধারিত সাপোর্টের শর্ত',
+  'Next step': 'পরবর্তী ধাপ',
+  'Let’s make the work flow better.': 'চলুন, কাজের প্রবাহ আরও সহজ করি।',
+  'Tell us what you need to improve or build, and we’ll discuss a practical next step.': 'আপনি কী উন্নত করতে বা তৈরি করতে চান জানান—আমরা বাস্তবসম্মত পরবর্তী পদক্ষেপ নিয়ে আলোচনা করব।',
+  'Contact D4S': 'D4S-এর সাথে যোগাযোগ করুন',
+  'Book 30 min Free Consultation': '৩০ মিনিটের বিনামূল্যের পরামর্শ নিন',
+
+  // Home page
+  'D4S systems that keep working after you log off': 'D4S-এর স্মার্ট সিস্টেম—আপনি অফলাইনে থাকলেও কাজ চলবে',
+  'AI workflow automation, focused business software, and fast web applications built for teams in Bangladesh and beyond.': 'বাংলাদেশসহ বিশ্বের বিভিন্ন প্রতিষ্ঠানের জন্য AI-চালিত কাজের অটোমেশন, ব্যবসায়িক সফটওয়্যার ও দ্রুতগতির ওয়েব অ্যাপ্লিকেশন।',
+  'Design For Solution · Dhaka': 'ডিজাইন ফর সল্যুশন · ঢাকা',
+  'Services, Software & Web Apps': 'সেবা, সফটওয়্যার ও ওয়েব অ্যাপ',
+  'One merged build list, ready to deploy': 'বাস্তবায়নের জন্য প্রস্তুত আমাদের সমন্বিত সমাধানসমূহ',
+  'From workflow automation to LandFlow AI and D4S Tax Intelligence—explore every build and see what you get.': 'ওয়ার্কফ্লো অটোমেশন থেকে LandFlow AI ও D4S Tax Intelligence—আমাদের প্রতিটি সমাধান দেখুন এবং কী কী পাবেন জানুন।',
+  'View all builds': 'সব সমাধান দেখুন',
+  'Selected Outcomes': 'নির্বাচিত সাফল্য',
+  'Calm systems, measurable relief': 'সুশৃঙ্খল সিস্টেম, পরিমাপযোগ্য সুফল',
+  'See all outcomes': 'সব সাফল্য দেখুন',
+  'Start Simply': 'সহজভাবে শুরু করুন',
+  'Ready to remove repetitive work?': 'একই কাজ বারবার করা বন্ধ করতে প্রস্তুত?',
+  'Bring one stubborn workflow or product idea to a free 30-minute consultation.': 'আপনার একটি জটিল কাজের ধারা বা পণ্যের ধারণা নিয়ে ৩০ মিনিটের বিনামূল্যের পরামর্শে আসুন।',
+  'Free discovery consultation': 'বিনামূল্যে প্রাথমিক পরামর্শ',
+  'Built in Bangladesh, shipping globally': 'বাংলাদেশে তৈরি, বিশ্বজুড়ে সেবা',
+  'Systems designed to run after hours': 'কর্মঘণ্টার বাইরেও চালু রাখার উপযোগী সিস্টেম',
+  'Services, software & web builds': 'সেবা, সফটওয়্যার ও ওয়েব সমাধান',
+
+  // Services and product descriptions
+  'End-to-end automated pipelines that capture leads, route approvals, and send follow-ups without manual chasing.': 'লিড সংগ্রহ, অনুমোদন যথাযথ ব্যক্তির কাছে পাঠানো এবং স্বয়ংক্রিয় ফলো-আপসহ সম্পূর্ণ কাজের ধারা—বারবার হাতে তাগাদা দেওয়ার প্রয়োজন নেই।',
+  'Connect sales, delivery, finance, and reporting so daily operations run on predictable rails.': 'বিক্রয়, ডেলিভারি, অর্থ বিভাগ ও রিপোর্টিংকে যুক্ত করে প্রতিদিনের কার্যক্রমকে সুশৃঙ্খল ও পূর্বানুমানযোগ্য করুন।',
+  'Extract structured data from invoices, PDFs, receipts, and scanned forms with verification rules.': 'যাচাইয়ের নিয়মসহ ইনভয়েস, PDF, রসিদ ও স্ক্যান করা ফর্ম থেকে সাজানো তথ্য সংগ্রহ করুন।',
+  'Clean, merge, validate, and sync business datasets on schedule so numbers stay trustworthy.': 'নির্ধারিত সময়ে ব্যবসায়িক ডেটা পরিষ্কার, একত্র, যাচাই ও সিঙ্ক করে তথ্যের নির্ভরযোগ্যতা বজায় রাখুন।',
+  'Structured land plot, deed tracking, verification, and buyer workflow software for real estate teams.': 'রিয়েল এস্টেট প্রতিষ্ঠানের জন্য জমির প্লট, দলিল, যাচাই ও ক্রেতা ব্যবস্থাপনার সমন্বিত সফটওয়্যার।',
+  'Client document collection, VAT/tax return tracking, deadline calendars, and audit-ready filing logs.': 'ক্লায়েন্টের নথি সংগ্রহ, VAT ও আয়কর রিটার্ন ট্র্যাকিং, সময়সীমার ক্যালেন্ডার এবং অডিট-উপযোগী ফাইলিং রেকর্ড।',
+  'Unified internal software for orders, projects, expenses, staff tasks, and owner summaries.': 'অর্ডার, প্রকল্প, খরচ, কর্মীদের কাজ ও মালিকের রিপোর্ট ব্যবস্থাপনার সমন্বিত সফটওয়্যার।',
+  'Lead pipeline tracking paired with a branded client portal for files, updates, and approvals.': 'লিড ব্যবস্থাপনার পাশাপাশি ফাইল, অগ্রগতি ও অনুমোদনের জন্য নিজস্ব ব্র্যান্ডের ক্লায়েন্ট পোর্টাল।',
+  'Fast point-of-sale checkout synced with real-time stock, suppliers, and multi-branch transfers.': 'রিয়েল-টাইম স্টক, সরবরাহকারী ও একাধিক শাখার মজুতের সঙ্গে সংযুক্ত দ্রুত POS বিক্রয় ব্যবস্থা।',
+  'Employee records, attendance, leave requests, salary runs, and payslips without spreadsheet errors.': 'স্প্রেডশিটের ভুল ছাড়াই কর্মীর তথ্য, উপস্থিতি, ছুটির আবেদন, বেতন ও পে-স্লিপ ব্যবস্থাপনা।',
+  'Admissions, student attendance, fee collection, exam results, and parent notices in one place.': 'ভর্তি, শিক্ষার্থীর উপস্থিতি, ফি সংগ্রহ, পরীক্ষার ফলাফল ও অভিভাবকের নোটিশ—সব এক জায়গায়।',
+  'Appointments, patient queues, digital prescriptions, lab notes, and billing built for speed.': 'দ্রুত ব্যবস্থাপনার জন্য অ্যাপয়েন্টমেন্ট, রোগীর সিরিয়াল, ডিজিটাল প্রেসক্রিপশন, ল্যাব নোট ও বিলিং।',
+  'Quotations, branded invoices, partial payments, tax lines, and overdue follow-up tracking.': 'কোটেশন, ব্র্যান্ডেড ইনভয়েস, আংশিক পেমেন্ট, করের হিসাব ও বকেয়া আদায়ের ফলো-আপ।',
+  'Recurring plans, member renewals, grace periods, access gating, and churn visibility.': 'নিয়মিত সাবস্ক্রিপশন, সদস্য নবায়ন, অতিরিক্ত সময়, অ্যাক্সেস নিয়ন্ত্রণ ও গ্রাহক হারানোর প্রবণতা পর্যবেক্ষণ।',
+  'Purpose-built browser applications engineered for reliability, fast load times, and clean UX.': 'নির্ভরযোগ্যতা, দ্রুত লোডিং ও সহজ ব্যবহার নিশ্চিত করে তৈরি প্রয়োজনভিত্তিক ওয়েব অ্যাপ্লিকেশন।',
+  'Fast, mobile-first business websites engineered to earn trust and convert inquiries.': 'বিশ্বাসযোগ্যতা তৈরি ও গ্রাহকের যোগাযোগ বাড়ানোর জন্য দ্রুতগতির, মোবাইল-উপযোগী ব্যবসায়িক ওয়েবসাইট।',
+  'Clean online storefronts with fast product browsing, cart checkout, and order tracking.': 'দ্রুত পণ্য দেখা, কার্টে অর্ডার, চেকআউট ও অর্ডার ট্র্যাকিংসহ সহজ অনলাইন স্টোর।',
+  'Time-slot scheduling, availability rules, conflict prevention, and instant confirmations.': 'সময় নির্ধারণ, প্রাপ্যতার নিয়ম, একই সময়ে একাধিক বুকিং প্রতিরোধ ও তাৎক্ষণিক নিশ্চিতকরণ।',
+  'Reliable Android apps for field staff, delivery teams, customers, and mobile operations.': 'মাঠপর্যায়ের কর্মী, ডেলিভারি টিম, গ্রাহক ও মোবাইল কার্যক্রমের জন্য নির্ভরযোগ্য অ্যান্ড্রয়েড অ্যাপ।',
+
+  // Process page
+  'Listen & Map': 'শুনুন ও কাজের ধারা বুঝুন',
+  'Design the System': 'সিস্টেমের নকশা তৈরি',
+  'Build in Calm Increments': 'ধাপে ধাপে সিস্টেম তৈরি',
+  'Launch & Hand Over': 'চালু ও হস্তান্তর',
+  'Plain-language scope summary': 'সহজ ভাষায় কাজের পরিধির সারাংশ',
+  'Workflow bottleneck map': 'কাজের বাধাগুলোর মানচিত্র',
+  'Clear timeline and milestone plan': 'স্পষ্ট সময়সূচি ও ধাপভিত্তিক পরিকল্পনা',
+  'Interactive screen and data blueprint': 'ইন্টার‌্যাক্টিভ স্ক্রিন ও ডেটা পরিকল্পনা',
+  'Role permissions and access outline': 'ব্যবহারকারীর ভূমিকা ও প্রবেশাধিকারের বিবরণ',
+  'Confirmation of deliverables and cost': 'কাজের ফলাফল ও খরচ নিশ্চিতকরণ',
+  'Working preview links each milestone': 'প্রতিটি ধাপে ব্যবহারযোগ্য প্রিভিউ লিংক',
+  'Data migration or import testing': 'ডেটা স্থানান্তর বা ইমপোর্ট পরীক্ষা',
+  'Mobile and desktop verification passes': 'মোবাইল ও ডেস্কটপে যাচাই',
+  'Production launch and smoke checks': 'চূড়ান্ত সিস্টেম চালু ও প্রাথমিক পরীক্ষা',
+  'Team walkthrough and clear documentation': 'টিমকে ব্যবহারবিধি দেখানো ও স্পষ্ট ডকুমেন্টেশন',
+  'Post-launch tuning and support window': 'চালুর পর উন্নয়ন ও সহায়তার সময়সীমা',
+
+  // Common calls to action and labels
+  'Open': 'খুলুন',
+  'View details': 'বিস্তারিত দেখুন',
+  'Learn more': 'আরও জানুন',
+  'Get started': 'শুরু করুন',
+  'Contact us': 'যোগাযোগ করুন',
+  'Send message': 'বার্তা পাঠান',
+  'Name': 'নাম',
+  'Email': 'ইমেইল',
+  'Phone': 'ফোন',
+  'Company': 'প্রতিষ্ঠান',
+  'Message': 'বার্তা',
+  'Submit': 'জমা দিন',
+  'Loading...': 'লোড হচ্ছে...',
+  'Week 1': '১ম সপ্তাহ',
+  'Week 1 – 2': '১ম–২য় সপ্তাহ',
+  'Weeks 2 – 6': '২য়–৬ষ্ঠ সপ্তাহ',
+  'Launch Week + Beyond': 'চালুর সপ্তাহ ও পরবর্তী সময়',
 };
+
 export function useLanguage() {
- const [language,setLanguageState] = useState<Language>(() => { try { return localStorage.getItem('d4s-language') === 'bn' ? 'bn' : 'en'; } catch { return 'en'; } });
- useEffect(() => { const sync = (event: Event) => setLanguageState((event as CustomEvent<Language>).detail || 'en'); window.addEventListener('d4s-language-change',sync); return () => window.removeEventListener('d4s-language-change',sync); },[]);
- const setLanguage = (next:Language) => { try { localStorage.setItem('d4s-language',next); } catch {} document.documentElement.lang = next === 'bn' ? 'bn-BD' : 'en'; window.dispatchEvent(new CustomEvent('d4s-language-change',{detail:next})); setLanguageState(next); };
- const t = (value:string) => language === 'bn' ? (dictionary[value] || value) : value;
- return {language,setLanguage,t};
+  const [language, setLanguageState] = useState<Language>(() => {
+    try {
+      return localStorage.getItem('d4s-language') === 'bn' ? 'bn' : 'en';
+    } catch {
+      return 'en';
+    }
+  });
+
+  useEffect(() => {
+    const sync = (event: Event) => {
+      const next = (event as CustomEvent<Language>).detail;
+      setLanguageState(next === 'bn' ? 'bn' : 'en');
+    };
+    window.addEventListener('d4s-language-change', sync);
+    return () => window.removeEventListener('d4s-language-change', sync);
+  }, []);
+
+  const setLanguage = (next: Language) => {
+    try {
+      localStorage.setItem('d4s-language', next);
+    } catch {
+      // Language switching still works for this session when storage is unavailable.
+    }
+    document.documentElement.lang = next === 'bn' ? 'bn-BD' : 'en';
+    window.dispatchEvent(new CustomEvent('d4s-language-change', { detail: next }));
+    setLanguageState(next);
+  };
+
+  const t = (value: string) => language === 'bn' ? (dictionary[value] || value) : value;
+  return { language, setLanguage, t };
 }
