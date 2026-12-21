@@ -372,11 +372,7 @@ const dictionary: Record<string, string> = {
   '$7,500+': '$৭,৫০০-এর বেশি',
   'Please pick': 'অনুগ্রহ করে নির্বাচন করুন',
   '(Dhaka date) or later.': '(ঢাকার তারিখ) অথবা পরের কোনো তারিখ।',
-  'Unexpected error submitting your request. Please retry in a moment.': 'অনুরোধ জমা দিতে অপ্রত্যাশিত সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।',
-  'Submission Attempted': 'জমা দেওয়ার চেষ্টা করা হয়েছে',
   'Saved locally': 'এই ব্রাউজারে সংরক্ষিত হয়েছে',
-  'Submission attempt recorded': 'জমা দেওয়ার প্রচেষ্টা রেকর্ড হয়েছে',
-  'The browser handed your inquiry to the Google endpoint, but cannot confirm that Google Sheets accepted it. Check the reference ID in the booking spreadsheet before treating it as received.': 'ব্রাউজার আপনার অনুরোধ Google endpoint-এ পাঠিয়েছে, তবে Google Sheets তা গ্রহণ করেছে কি না নিশ্চিত করা যাচ্ছে না। অনুরোধটি গৃহীত হয়েছে ধরে নেওয়ার আগে বুকিং স্প্রেডশিটে রেফারেন্স ID যাচাই করুন।',
 
   // Product overview long descriptions
   'Replace repetitive hand-offs across email, forms, spreadsheets, and internal messaging with dependable automated workflows. Every run is logged, retry-safe, and designed so your team handles exceptions instead of copying data.': 'ইমেইল, ফর্ম, স্প্রেডশিট ও অভ্যন্তরীণ বার্তার মধ্যে বারবার হাতে কাজ পাঠানোর বদলে নির্ভরযোগ্য স্বয়ংক্রিয় ওয়ার্কফ্লো তৈরি করুন। প্রতিটি কার্যক্রমের লগ থাকে, ব্যর্থ হলে পুনরায় চালানো যায় এবং আপনার টিমকে ডেটা কপি করার বদলে ব্যতিক্রমী বিষয় সামলাতে সাহায্য করে।',
