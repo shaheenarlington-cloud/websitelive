@@ -520,7 +520,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                         name="goal"
                         type="text"
                         className="field-input"
-                        value={form.goal}
+                        value={t(form.goal)}
                         aria-invalid={Boolean(errors.goal)}
                         aria-describedby={errors.goal ? 'bk-goal-err' : undefined}
                         onChange={(e) => updateField('goal', e.target.value)}
@@ -805,7 +805,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
               </div>
               <div className="summary-row">
                 <span className="summary-label">{t('Goal')}</span>
-                <span className="summary-value">{form.goal || '—'}</span>
+                <span className="summary-value">{form.goal ? t(form.goal) : '—'}</span>
               </div>
               <div className="summary-row">
                 <span className="summary-label">{t('Timeline')}</span>
