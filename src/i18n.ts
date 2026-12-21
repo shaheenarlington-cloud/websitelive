@@ -356,8 +356,7 @@ const dictionary: Record<string, string> = {
   'Please confirm permission to contact you about this request.': 'এই অনুরোধ সম্পর্কে যোগাযোগের সম্মতি নিশ্চিত করুন।',
   'Unexpected error submitting your request. Please retry in a moment.': 'অনুরোধ জমা দিতে অপ্রত্যাশিত সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।',
   'Please pick ': 'অনুগ্রহ করে নির্বাচন করুন ',
-  ' (Dhaka date) or later.': ' (ঢাকার তারিখ) অথবা পরের কোনো তারিখ।'
-
+  ' (Dhaka date) or later.': ' (ঢাকার তারিখ) অথবা পরের কোনো তারিখ।',
 
   // Booking option values, validation and status messages
   'Automate manual work': 'হাতে করা কাজ স্বয়ংক্রিয় করা',
@@ -404,7 +403,7 @@ const dictionary: Record<string, string> = {
   'Related build': 'সম্পর্কিত সমাধান',
   'This outcome is powered by': 'এই সাফল্যের পেছনে রয়েছে',
   'Discuss a Similar Build': 'এ ধরনের সমাধান নিয়ে আলোচনা করুন',
-  'Explore': 'দেখুন'
+  'Explore': 'দেখুন',
 
   // Common calls to action and labels
   'View details': 'বিস্তারিত দেখুন',
