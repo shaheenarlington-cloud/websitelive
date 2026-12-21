@@ -545,11 +545,11 @@ function ServiceDetailView({ rawId }: { rawId: string }) {
             <div className="detail-kv">
               <div className="detail-kv-row">
                 <span className="detail-kv-label">{t('Category')}</span>
-                <span className="detail-kv-value">{build.group}</span>
+                <span className="detail-kv-value">{t(build.group)}</span>
               </div>
               <div className="detail-kv-row">
                 <span className="detail-kv-label">{t('Typical timeline')}</span>
-                <span className="detail-kv-value">{build.timeline}</span>
+                <span className="detail-kv-value">{t(build.timeline)}</span>
               </div>
               <div className="detail-kv-row">
                 <span className="detail-kv-label">{t('Best suited for')}</span>
@@ -572,7 +572,7 @@ function ServiceDetailView({ rawId }: { rawId: string }) {
                 <TiltCard key={item.id} href={`#/services/${item.id}`} className="build-card">
                   <div className="build-card-top">
                     <BuildEmblem variant={item.emblem} delayIndex={idx} />
-                    <span className="build-group-label">{item.group}</span>
+                    <span className="build-group-label">{t(item.group)}</span>
                   </div>
                   <h3 className="build-card-title">{t(item.name)}</h3>
                   <p className="build-card-desc">{t(item.shortDescription)}</p>
@@ -650,7 +650,7 @@ function WorkView() {
               <TiltCard href={`#/work/${outcome.slug}`} className="build-card">
                 <div className="build-card-top">
                   <span className="build-group-label">{t(outcome.category)}</span>
-                  <span className="build-card-meta">{outcome.results[0].value} · {outcome.results[0].label.split(' ').slice(0, 2).join(' ')}</span>
+                  <span className="build-card-meta">{outcome.results[0].value} · {t(outcome.results[0].label)}</span>
                 </div>
                 <h2 className="build-card-title">{t(outcome.title)}</h2>
                 <p className="build-card-desc">{t(outcome.summary)}</p>
