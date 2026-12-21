@@ -308,7 +308,7 @@ export function App() {
           <MinimalNeuroOverlay mode="divider" />
 
           <p className="footer-meta">
-            {SITE.city} · {SITE.hours}
+            {t(SITE.city)} · {t(SITE.hours)}
           </p>
 
           <p className="footer-copy">© 2026 {SITE.brand}</p>
@@ -391,10 +391,10 @@ function HomeView() {
                     <BuildEmblem variant={build.emblem} delayIndex={idx} />
                     <span className="build-group-label">{t(build.group)}</span>
                   </div>
-                  <h3 className="build-card-title">{build.name}</h3>
+                  <h3 className="build-card-title">{t(build.name)}</h3>
                   <p className="build-card-desc">{t(build.shortDescription)}</p>
                   <div className="build-card-footer">
-                    <span className="build-card-meta">{build.timeline}</span>
+                    <span className="build-card-meta">{t(build.timeline)}</span>
                     <span className="card-open-link">{t('Open')} →</span>
                   </div>
                   <MinimalNeuroOverlay mode="card" />
@@ -428,10 +428,10 @@ function HomeView() {
                     <span className="build-group-label">{t(outcome.category)}</span>
                     <span className="build-card-meta">{outcome.results[0].value}</span>
                   </div>
-                  <h3 className="build-card-title">{outcome.title}</h3>
+                  <h3 className="build-card-title">{t(outcome.title)}</h3>
                   <p className="build-card-desc">{t(outcome.summary)}</p>
                   <div className="build-card-footer">
-                    <span className="build-card-meta">{outcome.relatedBuildName}</span>
+                    <span className="build-card-meta">{t(outcome.relatedBuildName)}</span>
                     <span className="card-open-link">{t('Open')} →</span>
                   </div>
                   <MinimalNeuroOverlay mode="card" />
@@ -545,11 +545,11 @@ function ServiceDetailView({ rawId }: { rawId: string }) {
             <div className="detail-kv">
               <div className="detail-kv-row">
                 <span className="detail-kv-label">{t('Category')}</span>
-                <span className="detail-kv-value">{build.group}</span>
+                <span className="detail-kv-value">{t(build.group)}</span>
               </div>
               <div className="detail-kv-row">
                 <span className="detail-kv-label">{t('Typical timeline')}</span>
-                <span className="detail-kv-value">{build.timeline}</span>
+                <span className="detail-kv-value">{t(build.timeline)}</span>
               </div>
               <div className="detail-kv-row">
                 <span className="detail-kv-label">{t('Best suited for')}</span>
@@ -557,7 +557,7 @@ function ServiceDetailView({ rawId }: { rawId: string }) {
               </div>
             </div>
             <a href={bookingHref(build.name)} className="btn-primary" style={{ width: '100%' }}>
-              Book Consultation for {build.name}
+              {t('Book Consultation for')} {t(build.name)}
             </a>
           </aside>
         </div>
@@ -572,12 +572,12 @@ function ServiceDetailView({ rawId }: { rawId: string }) {
                 <TiltCard key={item.id} href={`#/services/${item.id}`} className="build-card">
                   <div className="build-card-top">
                     <BuildEmblem variant={item.emblem} delayIndex={idx} />
-                    <span className="build-group-label">{item.group}</span>
+                    <span className="build-group-label">{t(item.group)}</span>
                   </div>
-                  <h3 className="build-card-title">{item.name}</h3>
-                  <p className="build-card-desc">{item.shortDescription}</p>
+                  <h3 className="build-card-title">{t(item.name)}</h3>
+                  <p className="build-card-desc">{t(item.shortDescription)}</p>
                   <div className="build-card-footer">
-                    <span className="build-card-meta">{item.timeline}</span>
+                    <span className="build-card-meta">{t(item.timeline)}</span>
                     <span className="card-open-link">{t('Open')} →</span>
                   </div>
                   <MinimalNeuroOverlay mode="card" />
@@ -650,7 +650,7 @@ function WorkView() {
               <TiltCard href={`#/work/${outcome.slug}`} className="build-card">
                 <div className="build-card-top">
                   <span className="build-group-label">{t(outcome.category)}</span>
-                  <span className="build-card-meta">{outcome.results[0].value} · {outcome.results[0].label.split(' ').slice(0, 2).join(' ')}</span>
+                  <span className="build-card-meta">{outcome.results[0].value} · {t(outcome.results[0].label)}</span>
                 </div>
                 <h2 className="build-card-title">{t(outcome.title)}</h2>
                 <p className="build-card-desc">{t(outcome.summary)}</p>
@@ -669,6 +669,7 @@ function WorkView() {
 }
 
 function WorkDetailView({ rawSlug }: { rawSlug: string }) {
+  const { t } = useLanguage();
   const outcome = resolveOutcome(rawSlug);
 
   if (!outcome) {
@@ -679,11 +680,11 @@ function WorkDetailView({ rawSlug }: { rawSlug: string }) {
     <section className="page-hero" style={{ paddingBottom: 72 }}>
       <div className="container">
         <a href="#/work" className="back-link">
-          ← Back to Outcomes
+          {t('← Back to Outcomes')}
         </a>
 
-        <p className="eyebrow">{outcome.category} Outcome</p>
-        <h1 className="page-title">{outcome.title}</h1>
+        <p className="eyebrow">{t(outcome.category)} {t('Outcome')}</p>
+        <h1 className="page-title">{t(outcome.title)}</h1>
         <p className="page-lead" style={{ marginBottom: 28 }}>
           {outcome.clientContext}
         </p>
@@ -692,7 +693,7 @@ function WorkDetailView({ rawSlug }: { rawSlug: string }) {
           {outcome.results.map((r) => (
             <div key={r.label} className="metric-box">
               <p className="metric-val">{r.value}</p>
-              <p className="metric-lbl">{r.label}</p>
+              <p className="metric-lbl">{t(r.label)}</p>
             </div>
           ))}
         </div>
@@ -700,34 +701,34 @@ function WorkDetailView({ rawSlug }: { rawSlug: string }) {
         <div className="detail-layout">
           <div className="stack-gap">
             <div className="glass-panel">
-              <h2 className="detail-section-title">The challenge</h2>
-              <p style={{ margin: 0, color: 'var(--text-secondary)' }}>{outcome.challenge}</p>
+              <h2 className="detail-section-title">{t('The challenge')}</h2>
+              <p style={{ margin: 0, color: 'var(--text-secondary)' }}>{t(outcome.challenge)}</p>
             </div>
             <div className="glass-panel">
-              <h2 className="detail-section-title">The solution</h2>
-              <p style={{ margin: 0, color: 'var(--text-secondary)' }}>{outcome.solution}</p>
+              <h2 className="detail-section-title">{t('The solution')}</h2>
+              <p style={{ margin: 0, color: 'var(--text-secondary)' }}>{t(outcome.solution)}</p>
             </div>
             <div className="glass-panel">
-              <h2 className="detail-section-title">Key deliverables</h2>
+              <h2 className="detail-section-title">{t('Key deliverables')}</h2>
               <ul className="check-list">
                 {outcome.deliverables.map((d) => (
-                  <li key={d}>{d}</li>
+                  <li key={d}>{t(d)}</li>
                 ))}
               </ul>
             </div>
           </div>
 
           <aside className="glass-panel">
-            <h2 className="detail-section-title">Related build</h2>
+            <h2 className="detail-section-title">{t('Related build')}</h2>
             <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>
-              This outcome is powered by <strong style={{ color: 'var(--text-primary)' }}>{outcome.relatedBuildName}</strong>.
+              {t('This outcome is powered by')} <strong style={{ color: 'var(--text-primary)' }}>{t(outcome.relatedBuildName)}</strong>.
             </p>
             <div className="stack-gap" style={{ gap: 12 }}>
               <a href={bookingHref(outcome.relatedBuildName)} className="btn-primary" style={{ width: '100%' }}>
-                Discuss a Similar Build
+                {t('Discuss a Similar Build')}
               </a>
               <a href={`#/services/${outcome.relatedBuildId}`} className="btn-secondary" style={{ width: '100%' }}>
-                Explore {outcome.relatedBuildName}
+                {t('Explore')} {t(outcome.relatedBuildName)}
               </a>
             </div>
           </aside>

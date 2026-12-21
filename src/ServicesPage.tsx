@@ -52,14 +52,14 @@ export function ServicesPage() {
           <BuildEmblem variant={build.emblem} delayIndex={index} />
           <span className="build-group-label">{t(categoryOf(build.group))}</span>
         </div>
-        <h3 className="build-card-title">{build.name}</h3>
+        <h3 className="build-card-title">{t(build.name)}</h3>
         <p className="build-card-desc">{t(build.shortDescription)}</p>
         <p className="services-best-for"><strong>{t("Best for:")}</strong> {t(build.bestFor)}</p>
         <ul className="check-list services-includes">
           {build.whatYouGet.slice(0, 3).map((item) => <li key={item}>{t(item)}</li>)}
         </ul>
         <div className="build-card-footer">
-          <span className="build-card-meta">{build.timeline}</span>
+          <span className="build-card-meta">{t(build.timeline)}</span>
           <span className="card-open-link">
             {t("Discuss this build")} <span aria-hidden="true">↗</span>
           </span>

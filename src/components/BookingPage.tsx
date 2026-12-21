@@ -22,6 +22,7 @@ import type {
 } from '../lib/formSubmit';
 import { DustHeadline } from './DustHeadline';
 import { NeuroIcon } from './neurons';
+import { useLanguage } from '../i18n';
 
 interface BookingPageProps {
   initialTopic: string;
@@ -109,6 +110,7 @@ function focusFieldByKey(key: keyof BookingFormState) {
 }
 
 export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPageProps) {
+  const { t } = useLanguage();
   const dhakaToday = getDhakaTodayISO();
   const cleanInitialTopic = sanitizeBookingTopic(initialTopic);
   const inFlightRef = useRef<boolean>(false);
@@ -351,26 +353,26 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
       <div className="container" ref={panelRef}>
         <p className="eyebrow">
           <NeuroIcon variant="synapse" size={15} />
-          Free 30-Minute Session
+          {t('Free 30-Minute Session')}
         </p>
-        <DustHeadline text="Book your 30 min consultation" />
+        <DustHeadline text={t('Book your 30 min consultation')} />
         <p className="page-lead" style={{ marginBottom: 32 }}>
-          Tell us what slows your team down or what you want to build. We will come prepared with practical options, realistic timelines, and clear next steps.
+          {t('Tell us what slows your team down or what you want to build. We will come prepared with practical options, realistic timelines, and clear next steps.')}
         </p>
 
         {submitted ? (
           <div className="glass-panel" style={{ maxWidth: 680 }} role="status" aria-live="polite">
             <p className="eyebrow">
               <NeuroIcon variant="single-node" size={15} />
-              {submitted.deliveryMode === 'endpoint' ? 'Submission Attempted' : LOCAL_FALLBACK_LABEL}
+              {submitted.deliveryMode === 'endpoint' ? t('Submission Attempted') : LOCAL_FALLBACK_LABEL}
             </p>
             <h2 className="section-title" style={{ marginBottom: 6 }}>
-              {submitted.deliveryMode === 'endpoint' ? 'Submission attempt recorded' : 'Draft saved in this browser'}
+              {submitted.deliveryMode === 'endpoint' ? t('Submission attempt recorded') : t('Draft saved in this browser')}
             </h2>
             <p className="section-subtitle" style={{ marginBottom: 14 }}>
               {submitted.note ||
                 (submitted.deliveryMode === 'endpoint'
-                  ? 'The browser handed your inquiry to the Google endpoint, but cannot confirm that Google Sheets accepted it. Check the reference ID in the booking spreadsheet before treating it as received.'
+                  ? t('The browser handed your inquiry to the Google endpoint, but cannot confirm that Google Sheets accepted it. Check the reference ID in the booking spreadsheet before treating it as received.')
                   : `${LOCAL_FALLBACK_LABEL}. Copy or download it below to share anytime.`)}
             </p>
 
@@ -378,57 +380,57 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
 
             <div>
               <div className="summary-row">
-                <span className="summary-label">Status</span>
+                <span className="summary-label">{t('Status')}</span>
                 <span className="summary-value">{submitted.statusLabel}</span>
               </div>
               <div className="summary-row">
-                <span className="summary-label">Subject</span>
+                <span className="summary-label">{t('Subject')}</span>
                 <span className="summary-value">{submitted.subject}</span>
               </div>
               <div className="summary-row">
-                <span className="summary-label">Topic</span>
+                <span className="summary-label">{t('Topic')}</span>
                 <span className="summary-value">{submitted.topic}</span>
               </div>
               <div className="summary-row">
-                <span className="summary-label">Preferred slot</span>
+                <span className="summary-label">{t('Preferred slot')}</span>
                 <span className="summary-value">
                   {submitted.preferredDateDhaka} · {submitted.preferredSlot}
                 </span>
               </div>
               <div className="summary-row">
-                <span className="summary-label">Contact</span>
+                <span className="summary-label">{t('Contact')}</span>
                 <span className="summary-value">
                   {submitted.name} ({submitted.email})
                 </span>
               </div>
               <div className="summary-row">
-                <span className="summary-label">Submitted (Dhaka)</span>
+                <span className="summary-label">{t('Submitted (Dhaka)')}</span>
                 <span className="summary-value">{submitted.dhakaLocalTime}</span>
               </div>
             </div>
 
             <div className="success-actions">
               <button type="button" className="btn-primary" onClick={() => handleCopy(submitted)}>
-                {copied ? 'Copied summary' : 'Copy summary'}
+                {copied ? t('Copied summary') : t('Copy summary')}
               </button>
               <button type="button" className="btn-secondary" onClick={() => downloadSummaryJson(submitted)}>
-                Download JSON
+                {t('Download JSON')}
               </button>
               <button type="button" className="btn-secondary" onClick={() => downloadSummaryTxt(submitted)}>
-                Download TXT
+                {t('Download TXT')}
               </button>
               <button type="button" className="btn-secondary" onClick={resetForm}>
-                Book another
+                {t('Book another')}
               </button>
               <button type="button" className="btn-secondary" onClick={() => { clearStoredRecord(); onNavigate('#/'); }}>
-                Back home
+                {t('Back home')}
               </button>
             </div>
           </div>
         ) : (
           <div className="booking-layout">
             <form className="glass-panel" onSubmit={handleSubmit} noValidate>
-              <div className="step-indicator" role="tablist" aria-label="Booking steps">
+              <div className="step-indicator" role="tablist" aria-label={t('Booking steps')}>
                 {STEPS.map((s) => {
                   const active = step === s.num;
                   const done = step > s.num;
@@ -443,7 +445,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                       onClick={() => handleStepClick(s.num)}
                     >
                       <span className="step-num">{done ? '✓' : s.num}</span>
-                      <span>{s.label}</span>
+                      <span>{t(s.label)}</span>
                     </button>
                   );
                 })}
@@ -451,7 +453,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
 
               {submitError ? (
                 <div className="form-banner-error" role="alert">
-                  <p style={{ margin: 0 }}>{submitError}</p>
+                  <p style={{ margin: 0 }}>{t(submitError)}</p>
                   {failedDraft ? (
                     <div className="error-recovery-actions">
                       <button
@@ -459,21 +461,21 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                         className="btn-inline-recovery"
                         onClick={() => handleCopy(failedDraft)}
                       >
-                        {copied ? 'Copied draft' : 'Copy draft summary'}
+                        {copied ? t('Copied draft') : t('Copy draft summary')}
                       </button>
                       <button
                         type="button"
                         className="btn-inline-recovery"
                         onClick={() => downloadSummaryJson(failedDraft)}
                       >
-                        Download JSON
+                        {t('Download JSON')}
                       </button>
                       <button
                         type="button"
                         className="btn-inline-recovery"
                         onClick={() => downloadSummaryTxt(failedDraft)}
                       >
-                        Download TXT
+                        {t('Download TXT')}
                       </button>
                     </div>
                   ) : null}
@@ -485,7 +487,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                   <div>
                     <div className="field">
                       <label className="field-label" htmlFor="bk-topic">
-                        What would you like to discuss?
+                        {t('What would you like to discuss?')}
                       </label>
                       <select
                         id="bk-topic"
@@ -498,20 +500,20 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                       >
                         {topicOptions.map((topic) => (
                           <option key={topic} value={topic}>
-                            {topic}
+                            {t(topic)}
                           </option>
                         ))}
                       </select>
                       {errors.topic ? (
                         <span id="bk-topic-err" className="field-error" role="alert">
-                          {errors.topic}
+                          {t(errors.topic)}
                         </span>
                       ) : null}
                     </div>
 
                     <div className="field">
                       <label className="field-label" htmlFor="bk-goal">
-                        Primary goal
+                        {t('Primary goal')}
                       </label>
                       <input
                         id="bk-goal"
@@ -522,18 +524,18 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                         aria-invalid={Boolean(errors.goal)}
                         aria-describedby={errors.goal ? 'bk-goal-err' : undefined}
                         onChange={(e) => updateField('goal', e.target.value)}
-                        placeholder="e.g. Automate monthly invoice follow-ups"
+                        placeholder={t('e.g. Automate monthly invoice follow-ups')}
                       />
                       {errors.goal ? (
                         <span id="bk-goal-err" className="field-error" role="alert">
-                          {errors.goal}
+                          {t(errors.goal)}
                         </span>
                       ) : null}
                     </div>
 
                     <div className="field">
                       <label className="field-label" htmlFor="bk-timeline">
-                        Target timeline
+                        {t('Target timeline')}
                       </label>
                       <select
                         id="bk-timeline"
@@ -544,7 +546,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                       >
                         {TIMELINES.map((tl) => (
                           <option key={tl} value={tl}>
-                            {tl}
+                            {t(tl)}
                           </option>
                         ))}
                       </select>
@@ -557,7 +559,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                     <div className="form-grid">
                       <div className="field">
                         <label className="field-label" htmlFor="bk-date">
-                          Preferred date (Dhaka time)
+                          {t('Preferred date (Dhaka time)')}
                         </label>
                         <input
                           id="bk-date"
@@ -572,14 +574,14 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                         />
                         {errors.date ? (
                           <span id="bk-date-err" className="field-error" role="alert">
-                            {errors.date}
+                            {t(errors.date)}
                           </span>
                         ) : null}
                       </div>
 
                       <div className="field">
                         <label className="field-label" htmlFor="bk-budget">
-                          Estimated budget range
+                          {t('Estimated budget range')}
                         </label>
                         <select
                           id="bk-budget"
@@ -590,7 +592,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                         >
                           {BUDGETS.map((b) => (
                             <option key={b} value={b}>
-                              {b}
+                              {t(b)}
                             </option>
                           ))}
                         </select>
@@ -598,12 +600,12 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                     </div>
 
                     <div className="field">
-                      <span className="field-label">Preferred Dhaka time slot (BST)</span>
+                      <span className="field-label">{t('Preferred Dhaka time slot (BST)')}</span>
                       <div
                         id="bk-slot-group"
                         className="slot-grid"
                         role="group"
-                        aria-label="Preferred Dhaka time slot"
+                        aria-label={t('Preferred Dhaka time slot (BST)')}
                         aria-describedby={errors.slot ? 'bk-slot-err' : undefined}
                       >
                         {TIME_SLOTS.map((slot) => (
@@ -620,7 +622,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                       </div>
                       {errors.slot ? (
                         <span id="bk-slot-err" className="field-error" role="alert">
-                          {errors.slot}
+                          {t(errors.slot)}
                         </span>
                       ) : null}
                     </div>
@@ -632,7 +634,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                     <div className="form-grid">
                       <div className="field">
                         <label className="field-label" htmlFor="bk-name">
-                          Full name
+                          {t('Full name')}
                         </label>
                         <input
                           id="bk-name"
@@ -644,7 +646,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                           aria-invalid={Boolean(errors.name)}
                           aria-describedby={errors.name ? 'bk-name-err' : undefined}
                           onChange={(e) => updateField('name', e.target.value)}
-                          placeholder="Your name"
+                          placeholder={t('Your name')}
                         />
                         {errors.name ? (
                           <span id="bk-name-err" className="field-error" role="alert">
@@ -655,7 +657,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
 
                       <div className="field">
                         <label className="field-label" htmlFor="bk-email">
-                          Email address
+                          {t('Email address')}
                         </label>
                         <input
                           id="bk-email"
@@ -667,7 +669,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                           aria-invalid={Boolean(errors.email)}
                           aria-describedby={errors.email ? 'bk-email-err' : undefined}
                           onChange={(e) => updateField('email', e.target.value)}
-                          placeholder="you@company.com"
+                          placeholder={t('you@company.com')}
                         />
                         {errors.email ? (
                           <span id="bk-email-err" className="field-error" role="alert">
@@ -680,7 +682,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                     <div className="form-grid">
                       <div className="field">
                         <label className="field-label" htmlFor="bk-phone">
-                          Phone / WhatsApp
+                          {t('Phone / WhatsApp')}
                         </label>
                         <input
                           id="bk-phone"
@@ -703,7 +705,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
 
                       <div className="field">
                         <label className="field-label" htmlFor="bk-company">
-                          Business / Organization (optional)
+                          {t('Business / Organization (optional)')}
                         </label>
                         <input
                           id="bk-company"
@@ -713,14 +715,14 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                           className="field-input"
                           value={form.company}
                           onChange={(e) => updateField('company', e.target.value)}
-                          placeholder="Company name"
+                          placeholder={t('Company name')}
                         />
                       </div>
                     </div>
 
                     <div className="field">
                       <label className="field-label" htmlFor="bk-notes">
-                        Brief notes (optional)
+                        {t('Brief notes (optional)')}
                       </label>
                       <textarea
                         id="bk-notes"
@@ -728,7 +730,7 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                         className="field-textarea"
                         value={form.notes}
                         onChange={(e) => updateField('notes', e.target.value)}
-                        placeholder="Current workflow, team size, or links we should review beforehand."
+                        placeholder={t('Current workflow, team size, or links we should review beforehand.')}
                       />
                     </div>
 
@@ -743,12 +745,12 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                         onChange={(e) => updateField('consent', e.target.checked)}
                       />
                       <span>
-                        I agree that Design For Solution (D4S Platform) may contact me regarding this consultation request.
+                        {t('I agree that Design For Solution (D4S Platform) may contact me regarding this consultation request.')}
                       </span>
                     </label>
                     {errors.consent ? (
                       <span id="bk-consent-err" className="field-error" role="alert">
-                        {errors.consent}
+                        {t(errors.consent)}
                       </span>
                     ) : null}
                   </div>
@@ -766,17 +768,17 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                       scrollPanelIntoView();
                     }}
                   >
-                    Back
+                    {t('Back')}
                   </button>
                 ) : (
                   <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
-                    Step {step} of 3
+                    {t('Step')} {step} {t('of')} 3
                   </span>
                 )}
 
                 {step < 3 ? (
                   <button type="button" className="btn-primary" onClick={handleNext}>
-                    Continue
+                    {t('Continue')}
                   </button>
                 ) : (
                   <button
@@ -785,45 +787,45 @@ export function BookingPage({ initialTopic, currentHash, onNavigate }: BookingPa
                     disabled={submitting}
                     aria-busy={submitting}
                   >
-                    {submitting ? 'Submitting…' : 'Confirm Consultation Request'}
+                    {submitting ? t('Submitting…') : t('Confirm Consultation Request')}
                   </button>
                 )}
               </div>
             </form>
 
-            <aside className="glass-panel" aria-label="Live booking summary">
-              <h2 className="detail-section-title">Live summary</h2>
+            <aside className="glass-panel" aria-label={t('Live booking summary')}>
+              <h2 className="detail-section-title">{t('Live summary')}</h2>
               <div className="summary-row">
-                <span className="summary-label">Session</span>
-                <span className="summary-value">30 min Free Call</span>
+                <span className="summary-label">{t('Session')}</span>
+                <span className="summary-value">{t('30 min Free Call')}</span>
               </div>
               <div className="summary-row">
-                <span className="summary-label">Topic</span>
-                <span className="summary-value">{form.topic || '—'}</span>
+                <span className="summary-label">{t('Topic')}</span>
+                <span className="summary-value">{form.topic ? t(form.topic) : '—'}</span>
               </div>
               <div className="summary-row">
-                <span className="summary-label">Goal</span>
+                <span className="summary-label">{t('Goal')}</span>
                 <span className="summary-value">{form.goal || '—'}</span>
               </div>
               <div className="summary-row">
-                <span className="summary-label">Timeline</span>
-                <span className="summary-value">{form.timeline}</span>
+                <span className="summary-label">{t('Timeline')}</span>
+                <span className="summary-value">{t(form.timeline)}</span>
               </div>
               <div className="summary-row">
-                <span className="summary-label">Date (Dhaka)</span>
+                <span className="summary-label">{t('Date (Dhaka)')}</span>
                 <span className="summary-value">{form.date || '—'}</span>
               </div>
               <div className="summary-row">
-                <span className="summary-label">Time slot</span>
+                <span className="summary-label">{t('Time slot')}</span>
                 <span className="summary-value">{form.slot || '—'}</span>
               </div>
               <div className="summary-row">
-                <span className="summary-label">Budget</span>
-                <span className="summary-value">{form.budget}</span>
+                <span className="summary-label">{t('Budget')}</span>
+                <span className="summary-value">{t(form.budget)}</span>
               </div>
               {form.name && (
                 <div className="summary-row">
-                  <span className="summary-label">Name</span>
+                  <span className="summary-label">{t('Name')}</span>
                   <span className="summary-value">{form.name}</span>
                 </div>
               )}
