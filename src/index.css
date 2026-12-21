@@ -3159,3 +3159,10 @@ button { touch-action: manipulation; }
     padding-top: 24px;
   }
 }
+
+
+/* Persistent Bangla / English selector */
+.language-switch{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--border-subtle,rgba(185,151,91,.4));border-radius:999px;background:rgba(10,10,15,.72);flex:0 0 auto}
+.language-switch button{min-height:34px;padding:0 11px;border:0;border-radius:999px;background:transparent;color:var(--text-secondary,#cfc9bb);font:inherit;font-size:.76rem;font-weight:750;cursor:pointer}
+.language-switch button.is-active{background:var(--gold,#b9975b);color:#17140e}
+@media(max-width:420px){.language-switch button{padding-inline:8px;font-size:.7rem}.header-actions{gap:7px}}
