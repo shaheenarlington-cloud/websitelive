@@ -592,6 +592,7 @@ function ServiceDetailView({ rawId }: { rawId: string }) {
 }
 
 function WorkView() {
+  const { t } = useLanguage();
   const [category, setCategory] = useState<'All' | BuildGroup>('All');
 
   const counts = useMemo(() => {
